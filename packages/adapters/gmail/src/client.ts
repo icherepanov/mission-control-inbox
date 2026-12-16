@@ -1,6 +1,6 @@
-import { google } from "googleapis";
+import { gmail } from "@googleapis/gmail";
 import { googleAuth } from "./google-auth";
-import type { gmail_v1 } from "googleapis";
+import type { gmail_v1 } from "@googleapis/gmail";
 import type { AdapterContext } from "@mission-control/core";
 import { AdapterAuthError } from "./errors";
 
@@ -79,5 +79,5 @@ export function createOAuthGmailClient(ctx: AdapterContext): GmailClient {
   // Per-request deadline. A sweep issues up to ~200 thread fetches inside a
   // 300s cron; without a timeout a single hung connection would use up the
   // whole invocation, and every user in the same fan-out would lose a sweep.
-  return google.gmail({ version: "v1", auth, timeout: REQUEST_TIMEOUT_MS });
+  return gmail({ version: "v1", auth, timeout: REQUEST_TIMEOUT_MS });
 }

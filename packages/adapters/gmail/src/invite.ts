@@ -11,7 +11,7 @@
  * Pure parser + one thin fetch. Contract-tested on fixtures.
  * ============================================================ */
 
-import type { gmail_v1 } from "googleapis";
+import type { gmail_v1 } from "@googleapis/gmail";
 import { zonedTimeToMs } from "@mission-control/core";
 import type { GmailClient } from "./client";
 

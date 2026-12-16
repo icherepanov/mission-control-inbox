@@ -4,7 +4,7 @@
  * flow grants it. Only called AFTER the owner approves the drafted text
  * AND (for forwards) the recipient shown on screen. */
 
-import type { gmail_v1 } from "googleapis";
+import type { gmail_v1 } from "@googleapis/gmail";
 import { isAdapterContext, type AdapterContext } from "@mission-control/core";
 import { createOAuthGmailClient, type GmailClient } from "./client";
 import { fromAddress, isOwnerAddress, header as mapHeader } from "./map";

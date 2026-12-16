@@ -19,16 +19,18 @@ test("agenda: every row ends in the same slot, and a call-less meeting says (no 
   context,
 }) => {
   await passGate(context);
+  // noon, so "later today" exists at any hour the suite runs
+  await page.clock.setFixedTime(dayAt(12));
 
   // stubbed BEFORE the first render, so the widget's own load() gets this
   await page.route("**/api/calendar/next", (route) =>
     route.fulfill({
       json: {
         connected: true,
-        now: Date.now(),
+        now: dayAt(12),
         events: [
-          { id: "1", title: "Design review", startMs: dayAt(23, 10), endMs: dayAt(23, 40), allDay: false, meetUrl: "https://meet.google.com/aaa-bbbb-ccc" },
-          { id: "2", title: "Focus time", startMs: dayAt(23, 45), endMs: dayAt(23, 55), allDay: false },
+          { id: "1", title: "Design review", startMs: dayAt(13, 10), endMs: dayAt(13, 40), allDay: false, meetUrl: "https://meet.google.com/aaa-bbbb-ccc" },
+          { id: "2", title: "Focus time", startMs: dayAt(13, 45), endMs: dayAt(13, 55), allDay: false },
         ],
       },
     }),

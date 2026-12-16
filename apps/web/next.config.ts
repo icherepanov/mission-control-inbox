@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
    * repos. This repo IS the root. */
   outputFileTracingRoot: fileURLToPath(new URL("../../", import.meta.url)),
   transpilePackages: workspacePackages,
-  serverExternalPackages: ["postgres", "googleapis", "@linear/sdk", "@slack/web-api"],
+  serverExternalPackages: ["postgres", "@googleapis/gmail", "@googleapis/calendar", "@linear/sdk", "@slack/web-api"],
   poweredByHeader: false,
   async headers() {
     return [

@@ -1,6 +1,6 @@
-import { google } from "googleapis";
+import { auth as googleAuthLibrary } from "@googleapis/gmail";
 
-type OAuth2Client = InstanceType<typeof google.auth.OAuth2>;
+type OAuth2Client = InstanceType<typeof googleAuthLibrary.OAuth2>;
 
 /* One OAuth2 client per Google connection, kept for the life of the server
  * instance. A client caches its access token and refreshes it only when it
@@ -21,7 +21,7 @@ export function googleAuth(creds: {
   const key = refreshToken ? `${clientId}\u0000${refreshToken}` : null;
   const cached = key ? clients.get(key) : undefined;
   if (cached) return cached;
-  const auth = new google.auth.OAuth2(clientId, clientSecret);
+  const auth = new googleAuthLibrary.OAuth2(clientId, clientSecret);
   auth.setCredentials({
     ...(refreshToken ? { refresh_token: refreshToken } : {}),
     ...(accessToken ? { access_token: accessToken } : {}),

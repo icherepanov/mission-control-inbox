@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { gmail_v1 } from "googleapis";
+import type { gmail_v1 } from "@googleapis/gmail";
 import {
   buildForwardMime,
   buildReplyMime,

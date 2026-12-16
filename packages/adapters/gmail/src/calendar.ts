@@ -6,9 +6,9 @@
  * lacks them surfaces as needsReconnect upstream.
  * ============================================================ */
 
-import { google } from "googleapis";
+import { calendar } from "@googleapis/calendar";
 import { googleAuth } from "./google-auth";
-import type { calendar_v3 } from "googleapis";
+import type { calendar_v3 } from "@googleapis/calendar";
 import type { AdapterContext } from "@mission-control/core";
 import { AdapterAuthError, classifyGoogleFailure } from "./errors";
 
@@ -47,7 +47,7 @@ export function createOAuthCalendarClient(ctx: AdapterContext): CalendarClientLi
     throw new AdapterAuthError("google credentials missing for calendar");
   }
   const auth = googleAuth({ clientId, clientSecret, refreshToken, accessToken });
-  return google.calendar({ version: "v3", auth, timeout: REQUEST_TIMEOUT_MS });
+  return calendar({ version: "v3", auth, timeout: REQUEST_TIMEOUT_MS });
 }
 
 export interface UpcomingEvent {
