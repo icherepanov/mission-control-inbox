@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "channels": [
+    {
+      "id": "D03RORY",
+      "created": 1701388800,
+      "is_archived": false,
+      "is_im": true,
+      "is_org_shared": false,
+      "context_team_id": "T02ACME",
+      "updated": 1784304600400,
+      "user": "U05RORY",
+      "is_user_deleted": false,
+      "priority": 0.02859
+    },
+    {
+      "id": "D04STALE",
+      "created": 1690000000,
+      "is_archived": false,
+      "is_im": true,
+      "is_org_shared": false,
+      "context_team_id": "T02ACME",
+      "updated": 1783641600000,
+      "user": "U06OLD",
+      "is_user_deleted": false,
+      "priority": 0.00112
+    },
+    {
+      "id": "G05MPIM",
+      "created": 1712000000,
+      "is_archived": false,
+      "is_channel": false,
+      "is_ext_shared": false,
+      "is_general": false,
+      "is_group": false,
+      "is_im": false,
+      "is_member": true,
+      "is_mpim": true,
+      "is_org_shared": false,
+      "is_pending_ext_shared": false,
+      "is_private": true,
+      "is_shared": false,
+      "context_team_id": "T02ACME",
+      "updated": 1784300520300,
+      "name": "mpdm-alex--dana--simon-1",
+      "name_normalized": "mpdm-alex--dana--simon-1",
+      "num_members": 3,
+      "creator": "U02OWNER",
+      "unlinked": 0,
+      "pending_shared": [],
+      "pending_connected_team_ids": [],
+      "previous_names": [],
+      "purpose": {
+        "value": "Group messaging with: @alex @dana @simon",
+        "creator": "U02OWNER",
+        "last_set": 1712000000
+      },
+      "topic": {
+        "value": "",
+        "creator": "",
+        "last_set": 0
+      },
+      "shared_team_ids": ["T02ACME"],
+      "priority": 0.01423
+    }
+  ],
+  "response_metadata": {
+    "next_cursor": ""
+  }
+}

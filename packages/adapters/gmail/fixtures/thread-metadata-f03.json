@@ -1,0 +1,26 @@
+{
+  "id": "198a2b3c4d5e6f03",
+  "historyId": "4821001",
+  "messages": [
+    {
+      "id": "m-301",
+      "threadId": "198a2b3c4d5e6f03",
+      "labelIds": ["INBOX", "UNREAD"],
+      "snippet": "Weekly help center metrics attached. Search success up 2pp WoW.",
+      "historyId": "4821001",
+      "internalDate": "1784299500000",
+      "sizeEstimate": 22110,
+      "payload": {
+        "partId": "",
+        "mimeType": "multipart/mixed",
+        "filename": "",
+        "headers": [
+          { "name": "Subject", "value": "Weekly help center metrics" },
+          { "name": "From", "value": "Dana M <dana@acme.example>" },
+          { "name": "Date", "value": "Fri, 17 Jul 2026 07:45:00 -0700" }
+        ],
+        "body": { "size": 0 }
+      }
+    }
+  ]
+}

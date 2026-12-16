@@ -1,0 +1,20 @@
+{
+  "threads": [
+    {
+      "id": "198a2b3c4d5e6f01",
+      "snippet": "Great, thanks! One more question about the file formats.",
+      "historyId": "4821009"
+    },
+    {
+      "id": "198a2b3c4d5e6f02",
+      "snippet": "Receipt for Acme invoice #1001",
+      "historyId": "4820512"
+    },
+    {
+      "id": "198a2b3c4d5e6f03",
+      "snippet": "Weekly help center metrics attached. Search success up 2pp WoW.",
+      "historyId": "4821001"
+    }
+  ],
+  "resultSizeEstimate": 3
+}

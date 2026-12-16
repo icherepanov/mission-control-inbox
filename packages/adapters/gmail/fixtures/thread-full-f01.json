@@ -1,0 +1,254 @@
+{
+  "id": "198a2b3c4d5e6f01",
+  "historyId": "4821009",
+  "messages": [
+    {
+      "id": "m-101",
+      "threadId": "198a2b3c4d5e6f01",
+      "labelIds": [
+        "INBOX",
+        "IMPORTANT"
+      ],
+      "snippet": "Hi Alex, Following up on the invoice for the new illustrations. Can you confirm the two-part schedule by Friday?",
+      "historyId": "4820801",
+      "internalDate": "1784132062000",
+      "sizeEstimate": 5320,
+      "payload": {
+        "partId": "",
+        "mimeType": "multipart/alternative",
+        "filename": "",
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "Website illustrations: invoice schedule"
+          },
+          {
+            "name": "From",
+            "value": "Nora Blake <nora@pixelhub.example>"
+          },
+          {
+            "name": "To",
+            "value": "Alex Montgomery <alex@acme.example>"
+          },
+          {
+            "name": "Date",
+            "value": "Wed, 15 Jul 2026 09:14:22 -0700"
+          }
+        ],
+        "body": {
+          "size": 0
+        },
+        "parts": [
+          {
+            "partId": "0",
+            "mimeType": "text/plain",
+            "filename": "",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "text/plain; charset=\"UTF-8\""
+              }
+            ],
+            "body": {
+              "size": 128,
+              "data": "SGkgQWxleCwKCkZvbGxvd2luZyB1cCBvbiB0aGUgaW52b2ljZSBmb3IgdGhlIG5ldyBpbGx1c3RyYXRpb25zLgoKCgpDYW4geW91IGNvbmZpcm0gdGhlIHR3by1wYXJ0IHNjaGVkdWxlIGJ5IEZyaWRheT8KCkJlc3QsCk5vcmE"
+            }
+          },
+          {
+            "partId": "1",
+            "mimeType": "text/html",
+            "filename": "",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=\"UTF-8\""
+              }
+            ],
+            "body": {
+              "size": 168,
+              "data": "PGRpdiBkaXI9Imx0ciI-SGkgQWxleCw8YnI-PGJyPkZvbGxvd2luZyB1cCBvbiB0aGUgaW52b2ljZSBmb3IgdGhlIG5ldyBpbGx1c3RyYXRpb25zLjxicj48YnI-Q2FuIHlvdSBjb25maXJtIHRoZSB0d28tcGFydCBzY2hlZHVsZSBieSBGcmlkYXk_PGJyPjxicj5CZXN0LDxicj5Ob3JhPC9kaXY-"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-102",
+      "threadId": "198a2b3c4d5e6f01",
+      "labelIds": [
+        "SENT"
+      ],
+      "snippet": "Confirming two-part schedule. Will send the signed order tomorrow.",
+      "historyId": "4820902",
+      "internalDate": "1784224965000",
+      "sizeEstimate": 3110,
+      "payload": {
+        "partId": "",
+        "mimeType": "multipart/mixed",
+        "filename": "",
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "Re: Website illustrations: invoice schedule"
+          },
+          {
+            "name": "From",
+            "value": "Alex Montgomery <alex@acme.example>"
+          },
+          {
+            "name": "To",
+            "value": "Nora Blake <nora@pixelhub.example>"
+          },
+          {
+            "name": "Date",
+            "value": "Thu, 16 Jul 2026 11:02:45 -0700"
+          }
+        ],
+        "body": {
+          "size": 0
+        },
+        "parts": [
+          {
+            "partId": "0",
+            "mimeType": "multipart/alternative",
+            "filename": "",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "multipart/alternative; boundary=\"0000000000009a2b3c\""
+              }
+            ],
+            "body": {
+              "size": 0
+            },
+            "parts": [
+              {
+                "partId": "0.0",
+                "mimeType": "text/plain",
+                "filename": "",
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "text/plain; charset=\"UTF-8\""
+                  }
+                ],
+                "body": {
+                  "size": 3000,
+                  "data": "Q29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4gQ29uZmlybWluZyB0d28tcGFydCBzY2hlZHVsZS4g"
+                }
+              },
+              {
+                "partId": "0.1",
+                "mimeType": "text/html",
+                "filename": "",
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "text/html; charset=\"UTF-8\""
+                  }
+                ],
+                "body": {
+                  "size": 40,
+                  "data": "PGRpdj5Db25maXJtaW5nIHR3by1wYXJ0IHNjaGVkdWxlLjwvZGl2Pg"
+                }
+              }
+            ]
+          },
+          {
+            "partId": "1",
+            "mimeType": "application/pdf",
+            "filename": "invoice-schedule.pdf",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/pdf; name=\"invoice-schedule.pdf\""
+              }
+            ],
+            "body": {
+              "attachmentId": "att-example-1",
+              "size": 51200
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-103",
+      "threadId": "198a2b3c4d5e6f01",
+      "labelIds": [
+        "INBOX",
+        "UNREAD",
+        "IMPORTANT"
+      ],
+      "snippet": "Great, thanks! One more question about the file formats.",
+      "historyId": "4821005",
+      "internalDate": "1784300710000",
+      "sizeEstimate": 4870,
+      "payload": {
+        "partId": "",
+        "mimeType": "text/html",
+        "filename": "",
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "Re: Website illustrations: invoice schedule"
+          },
+          {
+            "name": "From",
+            "value": "Nora Blake <nora@pixelhub.example>"
+          },
+          {
+            "name": "To",
+            "value": "Alex Montgomery <alex@acme.example>"
+          },
+          {
+            "name": "Date",
+            "value": "Fri, 17 Jul 2026 08:05:10 -0700"
+          }
+        ],
+        "body": {
+          "size": 67,
+          "data": "PGRpdj5HcmVhdCwgdGhhbmtzISBPbmUgbW9yZSBxdWVzdGlvbiBhYm91dCB0aGUgZmlsZSBmb3JtYXRzLjwvZGl2Pg"
+        }
+      }
+    },
+    {
+      "id": "m-104",
+      "threadId": "198a2b3c4d5e6f01",
+      "labelIds": [
+        "SENT"
+      ],
+      "snippet": "Sent the order. Let me know.",
+      "historyId": "4821009",
+      "internalDate": "1784316600000",
+      "sizeEstimate": 2050,
+      "payload": {
+        "partId": "",
+        "mimeType": "text/plain",
+        "filename": "",
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "Re: Website illustrations: invoice schedule"
+          },
+          {
+            "name": "From",
+            "value": "Alex Montgomery <alex@acme.example>"
+          },
+          {
+            "name": "To",
+            "value": "Nora Blake <nora@pixelhub.example>"
+          },
+          {
+            "name": "Date",
+            "value": "Fri, 17 Jul 2026 12:30:00 -0700"
+          }
+        ],
+        "body": {
+          "size": 28,
+          "data": "U2VudCB0aGUgb3JkZXIuIExldCBtZSBrbm93Lg"
+        }
+      }
+    }
+  ]
+}

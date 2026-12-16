@@ -1,0 +1,26 @@
+{
+  "id": "198a2b3c4d5e6f02",
+  "historyId": "4820512",
+  "messages": [
+    {
+      "id": "m-201",
+      "threadId": "198a2b3c4d5e6f02",
+      "labelIds": ["INBOX", "CATEGORY_UPDATES"],
+      "snippet": "Receipt for Acme invoice #1001",
+      "historyId": "4820510",
+      "internalDate": "1784196729000",
+      "sizeEstimate": 18240,
+      "payload": {
+        "partId": "",
+        "mimeType": "multipart/alternative",
+        "filename": "",
+        "headers": [
+          { "name": "Subject", "value": "Your Acme receipt #1001" },
+          { "name": "From", "value": "Stripe <receipts@stripe.com>" },
+          { "name": "Date", "value": "Thu, 16 Jul 2026 03:12:09 -0700" }
+        ],
+        "body": { "size": 0 }
+      }
+    }
+  ]
+}

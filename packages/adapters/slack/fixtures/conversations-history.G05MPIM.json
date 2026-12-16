@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "messages": [
+    {
+      "type": "message",
+      "user": "U02OWNER",
+      "text": "ok",
+      "ts": "1784300520.000300",
+      "client_msg_id": "00000000-0000-4000-8000-000000000203",
+      "team": "T02ACME"
+    },
+    {
+      "type": "message",
+      "user": "U08SIMON",
+      "text": "works for me",
+      "ts": "1784300460.000200",
+      "client_msg_id": "00000000-0000-4000-8000-000000000202",
+      "team": "T02ACME"
+    },
+    {
+      "type": "message",
+      "user": "U07DANA",
+      "text": "can we move the demo 15 min? &amp; who owns the onboarding checklist now?",
+      "ts": "1784300400.000100",
+      "client_msg_id": "00000000-0000-4000-8000-000000000201",
+      "team": "T02ACME"
+    },
+    {
+      "type": "message",
+      "subtype": "channel_join",
+      "user": "U08SIMON",
+      "text": "<@U08SIMON> has joined the group",
+      "ts": "1784300340.000050",
+      "team": "T02ACME"
+    }
+  ],
+  "has_more": false,
+  "is_limited": false,
+  "pin_count": 0,
+  "channel_actions_ts": null,
+  "channel_actions_count": 0
+}

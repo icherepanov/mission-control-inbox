@@ -1,0 +1,32 @@
+{
+  "history": [
+    {
+      "id": "4821005",
+      "messages": [{ "id": "m-103", "threadId": "198a2b3c4d5e6f01" }],
+      "messagesAdded": [
+        {
+          "message": {
+            "id": "m-103",
+            "threadId": "198a2b3c4d5e6f01",
+            "labelIds": ["INBOX", "UNREAD", "IMPORTANT"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "4821012",
+      "messages": [{ "id": "m-201", "threadId": "198a2b3c4d5e6f02" }],
+      "labelsRemoved": [
+        {
+          "labelIds": ["UNREAD"],
+          "message": {
+            "id": "m-201",
+            "threadId": "198a2b3c4d5e6f02",
+            "labelIds": ["INBOX", "CATEGORY_UPDATES"]
+          }
+        }
+      ]
+    }
+  ],
+  "historyId": "4821020"
+}

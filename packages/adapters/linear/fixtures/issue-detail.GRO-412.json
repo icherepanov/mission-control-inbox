@@ -1,0 +1,255 @@
+{
+ "issue": {
+  "id": "00000000-0000-4000-8000-000000000412",
+  "identifier": "GRO-412",
+  "number": 412,
+  "title": "Fix duplicate welcome emails for new trials",
+  "description": "Duplicate welcome emails are being sent to some new trials.\n\n## Problem\nThe email job starts on **both** the signup form and the billing webhook, so some trials get two copies and reply to support.\n\n## Desired outcome\nOne welcome email per trial, verified against the 2026-07-15 send log.",
+  "url": "https://linear.app/acme/issue/GRO-412/fix-duplicate-welcome-emails-for-new-trials",
+  "createdAt": "2026-07-14T10:02:11.000Z",
+  "updatedAt": "2026-07-17T16:45:09.000Z",
+  "dueDate": "2026-07-21",
+  "priority": 2,
+  "priorityLabel": "High",
+  "branchName": "gro-412-fix-duplicate-welcome-emails",
+  "state": {
+   "id": "00000000-0000-4000-8000-000000008001",
+   "name": "In Progress",
+   "type": "started",
+   "color": "#f2c94c"
+  },
+  "assignee": {
+   "id": "00000000-0000-4000-8000-000000009001",
+   "name": "Alex Montgomery",
+   "displayName": "alex",
+   "email": "alex@acme.example"
+  },
+  "creator": {
+   "id": "00000000-0000-4000-8000-000000009002",
+   "name": "Dane Foley",
+   "displayName": "dane",
+   "email": "dane@acme.example"
+  },
+  "project": {
+   "id": "00000000-0000-4000-8000-000000007001",
+   "name": "Project Northstar"
+  }
+ },
+ "comments": {
+  "nodes": [
+   {
+    "id": "c17a0000-0000-4000-8000-000000000017",
+    "body": "Released behind `one_welcome`. Watching the send log for the next 24h.",
+    "createdAt": "2026-07-17T16:45:09.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009004",
+     "name": "Felix Rossi",
+     "displayName": "felix",
+     "email": "felix@acme.example"
+    }
+   },
+   {
+    "id": "c16a0000-0000-4000-8000-000000000016",
+    "body": "Approving the webhook-only fix. Ship behind the `one_welcome` flag today.",
+    "createdAt": "2026-07-17T14:05:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009001",
+     "name": "Alex Montgomery",
+     "displayName": "alex",
+     "email": "alex@acme.example"
+    }
+   },
+   {
+    "id": "c15a0000-0000-4000-8000-000000000015",
+    "body": "The email tool confirmed the repeat window is configurable per template.",
+    "createdAt": "2026-07-17T11:40:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009004",
+     "name": "Felix Rossi",
+     "displayName": "felix",
+     "email": "felix@acme.example"
+    }
+   },
+   {
+    "id": "c14a0000-0000-4000-8000-000000000014",
+    "body": "PR is up: drops the form trigger and keeps the webhook as the single source.",
+    "createdAt": "2026-07-17T09:00:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009003",
+     "name": "Jordan Keller",
+     "displayName": "jordan",
+     "email": "jordan@acme.example"
+    }
+   },
+   {
+    "id": "c13a0000-0000-4000-8000-000000000013",
+    "body": "Added this to the Northstar daily checklist until it is verified fixed.",
+    "createdAt": "2026-07-16T17:25:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009006",
+     "name": "Dana Ortiz",
+     "displayName": "dana",
+     "email": "dana@acme.example"
+    }
+   },
+   {
+    "id": "c12a0000-0000-4000-8000-000000000012",
+    "body": "Root cause: the signup form starts the email job even when the billing webhook has already queued it.\n\n![Screen Shot 2026-07-16 at 10.00.00](https://uploads.linear.app/acme/example/double-send.png)",
+    "createdAt": "2026-07-16T14:50:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009003",
+     "name": "Jordan Keller",
+     "displayName": "jordan",
+     "email": "jordan@acme.example"
+    }
+   },
+   {
+    "id": "c11a0000-0000-4000-8000-000000000011",
+    "body": "Support sees it too \u2014 6 tickets this week from people who got the email twice.",
+    "createdAt": "2026-07-16T11:15:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009004",
+     "name": "Felix Rossi",
+     "displayName": "felix",
+     "email": "felix@acme.example"
+    }
+   },
+   {
+    "id": "c10a0000-0000-4000-8000-000000000010",
+    "body": "Narrowed it down: only sends twice when the trial starts with a card on file.",
+    "createdAt": "2026-07-16T08:30:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009003",
+     "name": "Jordan Keller",
+     "displayName": "jordan",
+     "email": "jordan@acme.example"
+    }
+   },
+   {
+    "id": "c09a0000-0000-4000-8000-000000000009",
+    "body": "Keep me posted \u2014 the customer newsletter goes out on Thursday.",
+    "createdAt": "2026-07-15T18:45:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009002",
+     "name": "Dane Foley",
+     "displayName": "dane",
+     "email": "dane@acme.example"
+    }
+   },
+   {
+    "id": "c08a0000-0000-4000-8000-000000000008",
+    "body": "Added a `source` field to both triggers so we can tell them apart in the logs.",
+    "createdAt": "2026-07-15T16:00:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009003",
+     "name": "Jordan Keller",
+     "displayName": "jordan",
+     "email": "jordan@acme.example"
+    }
+   },
+   {
+    "id": "c07a0000-0000-4000-8000-000000000007",
+    "body": "Paused the two longest email sequences until this is fixed.",
+    "createdAt": "2026-07-15T12:30:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009004",
+     "name": "Felix Rossi",
+     "displayName": "felix",
+     "email": "felix@acme.example"
+    }
+   },
+   {
+    "id": "c06a0000-0000-4000-8000-000000000006",
+    "body": "Same trial `trial-0042` shows two sends a second apart. Definitely a double trigger, not a resend.",
+    "createdAt": "2026-07-15T10:05:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009003",
+     "name": "Jordan Keller",
+     "displayName": "jordan",
+     "email": "jordan@acme.example"
+    }
+   },
+   {
+    "id": "c05a0000-0000-4000-8000-000000000005",
+    "body": "[send log export](https://drive.google.com/file/d/example-send-log) shows the duplicate rows",
+    "createdAt": "2026-07-15T09:10:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009001",
+     "name": "Alex Montgomery",
+     "displayName": "alex",
+     "email": "alex@acme.example"
+    }
+   },
+   {
+    "id": "c04a0000-0000-4000-8000-000000000004",
+    "body": "Two of my ten test trials got the email twice, a few seconds apart.",
+    "createdAt": "2026-07-14T17:42:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009004",
+     "name": "Felix Rossi",
+     "displayName": "felix",
+     "email": "felix@acme.example"
+    }
+   },
+   {
+    "id": "c03a0000-0000-4000-8000-000000000003",
+    "body": "Repro confirmed on staging with trial id `trial-0042`.",
+    "createdAt": "2026-07-14T15:20:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009003",
+     "name": "Jordan Keller",
+     "displayName": "jordan",
+     "email": "jordan@acme.example"
+    }
+   },
+   {
+    "id": "c02a0000-0000-4000-8000-000000000002",
+    "body": "Taking a look after standup.",
+    "createdAt": "2026-07-14T11:05:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009001",
+     "name": "Alex Montgomery",
+     "displayName": "alex",
+     "email": "alex@acme.example"
+    }
+   },
+   {
+    "id": "c01a0000-0000-4000-8000-000000000001",
+    "body": "Assigning to GRO \u2014 new customers see this in their first hour.",
+    "createdAt": "2026-07-14T11:00:00.000Z",
+    "user": {
+     "id": "00000000-0000-4000-8000-000000009002",
+     "name": "Dane Foley",
+     "displayName": "dane",
+     "email": "dane@acme.example"
+    }
+   }
+  ],
+  "pageInfo": {
+   "hasNextPage": false,
+   "hasPreviousPage": false,
+   "startCursor": "cursor-start",
+   "endCursor": "cursor-end"
+  }
+ },
+ "attachments": {
+  "nodes": [
+   {
+    "id": "att10000-0000-4000-8000-000000000001",
+    "title": "Welcome email send log 2026-07-15",
+    "url": "https://drive.google.com/file/d/example-send-log"
+   },
+   {
+    "id": "att20000-0000-4000-8000-000000000002",
+    "title": "Slack thread: #web-alerts duplicate emails",
+    "url": "https://acme.slack.com/archives/C0EXAMPLE02/p1784212345000100"
+   }
+  ],
+  "pageInfo": {
+   "hasNextPage": false,
+   "hasPreviousPage": false,
+   "startCursor": "cursor-start",
+   "endCursor": "cursor-end"
+  }
+ }
+}

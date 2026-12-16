@@ -1,0 +1,33 @@
+{
+  "name": "mission-control-inbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One inbox for Gmail, Slack and Linear: AI briefs, a suggested next step for every item, and nothing sent without your key press.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.10.0",
+  "scripts": {
+    "init:env": "node scripts/init-env.mjs",
+    "dev": "pnpm --filter @mission-control/web dev",
+    "build": "pnpm --filter @mission-control/web build",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "lint": "NODE_OPTIONS=--max-old-space-size=8192 eslint .",
+    "test": "vitest run",
+    "e2e": "pnpm --filter @mission-control/web e2e",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm build",
+    "db:generate": "pnpm --filter @mission-control/db generate",
+    "db:migrate": "pnpm --filter @mission-control/db migrate",
+    "db:seed": "pnpm --filter @mission-control/db seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@next/eslint-plugin-next": "^16.2.12",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.8.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.8.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.65.0",
+    "vite": "7.3.8",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,86 @@
+{
+ "ok": true,
+ "messages": [
+  {
+   "type": "message",
+   "user": "U05RORY",
+   "text": "and the help center draft is ready for review, outline attached",
+   "ts": "1784304600.000400",
+   "client_msg_id": "00000000-0000-4000-8000-000000000101",
+   "team": "T02ACME",
+   "blocks": [
+    {
+     "type": "rich_text",
+     "block_id": "b1",
+     "elements": [
+      {
+       "type": "rich_text_section",
+       "elements": [
+        {
+         "type": "text",
+         "text": "and the help center draft is ready for review, outline attached"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subtype": "file_share",
+   "files": [
+    {
+     "id": "F0OUTLINE",
+     "name": "Help-center-outline.pdf",
+     "title": "Help center outline",
+     "mimetype": "application/pdf",
+     "filetype": "pdf",
+     "size": 204800,
+     "url_private": "https://files.slack.com/files-pri/T02ACME-F0OUTLINE/help-center-outline.pdf",
+     "permalink": "https://acme.slack.com/files/U05RORY/F0OUTLINE/help-center-outline.pdf"
+    },
+    {
+     "id": "F0ARTICLES",
+     "name": "article-list.png",
+     "mimetype": "image/png",
+     "filetype": "png",
+     "size": 51200,
+     "url_private": "https://files.slack.com/files-pri/T02ACME-F0ARTICLES/article-list.png",
+     "permalink": "https://acme.slack.com/files/U05RORY/F0ARTICLES/article-list.png"
+    },
+    {
+     "id": "F0GONE",
+     "name": "deleted.bin",
+     "mode": "tombstone"
+    }
+   ]
+  },
+  {
+   "type": "message",
+   "user": "U02OWNER",
+   "text": "looking now",
+   "ts": "1784304450.000350",
+   "client_msg_id": "00000000-0000-4000-8000-000000000102",
+   "team": "T02ACME"
+  },
+  {
+   "type": "message",
+   "user": "U05RORY",
+   "text": "did you see the survey answers? <@U02OWNER>",
+   "ts": "1784304300.000400",
+   "client_msg_id": "00000000-0000-4000-8000-000000000103",
+   "team": "T02ACME"
+  },
+  {
+   "type": "message",
+   "user": "U05RORY",
+   "text": "morning!",
+   "ts": "1784304000.000250",
+   "client_msg_id": "00000000-0000-4000-8000-000000000104",
+   "team": "T02ACME"
+  }
+ ],
+ "has_more": false,
+ "is_limited": false,
+ "pin_count": 0,
+ "channel_actions_ts": null,
+ "channel_actions_count": 0
+}

@@ -1,0 +1,200 @@
+{
+  "U02OWNER": {
+    "ok": true,
+    "user": {
+      "id": "U02OWNER",
+      "team_id": "T02ACME",
+      "name": "alex",
+      "deleted": false,
+      "color": "9f69e7",
+      "real_name": "Alex Montgomery",
+      "tz": "America/Los_Angeles",
+      "tz_label": "Pacific Daylight Time",
+      "tz_offset": -25200,
+      "profile": {
+        "real_name": "Alex Montgomery",
+        "real_name_normalized": "Alex Montgomery",
+        "display_name": "alex",
+        "display_name_normalized": "alex",
+        "email": "alex@acme.example",
+        "team": "T02ACME",
+        "avatar_hash": "g1a2b3c4d5e6"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_primary_owner": false,
+      "is_restricted": false,
+      "is_ultra_restricted": false,
+      "is_bot": false,
+      "is_app_user": false,
+      "updated": 1784200000,
+      "is_email_confirmed": true,
+      "who_can_share_contact_card": "EVERYONE"
+    }
+  },
+  "U03HELEN": {
+    "ok": true,
+    "user": {
+      "id": "U03HELEN",
+      "team_id": "T02ACME",
+      "name": "helen",
+      "deleted": false,
+      "color": "e7392d",
+      "real_name": "Helen Lee",
+      "tz": "America/New_York",
+      "tz_label": "Eastern Daylight Time",
+      "tz_offset": -14400,
+      "profile": {
+        "real_name": "Helen Lee",
+        "real_name_normalized": "Helen Lee",
+        "display_name": "helen",
+        "display_name_normalized": "helen",
+        "email": "helen@acme.example",
+        "team": "T02ACME",
+        "avatar_hash": "a9b8c7d6e5f4"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_primary_owner": false,
+      "is_restricted": false,
+      "is_ultra_restricted": false,
+      "is_bot": false,
+      "is_app_user": false,
+      "updated": 1784100000,
+      "is_email_confirmed": true,
+      "who_can_share_contact_card": "EVERYONE"
+    }
+  },
+  "U04DANE": {
+    "ok": true,
+    "user": {
+      "id": "U04DANE",
+      "team_id": "T02ACME",
+      "name": "dane",
+      "deleted": false,
+      "color": "4bbe2e",
+      "real_name": "Dane Foley",
+      "tz": "America/Los_Angeles",
+      "tz_label": "Pacific Daylight Time",
+      "tz_offset": -25200,
+      "profile": {
+        "real_name": "Dane Foley",
+        "real_name_normalized": "Dane Foley",
+        "display_name": "dane",
+        "display_name_normalized": "dane",
+        "email": "dane@acme.example",
+        "team": "T02ACME",
+        "avatar_hash": "f1e2d3c4b5a6"
+      },
+      "is_admin": true,
+      "is_owner": true,
+      "is_primary_owner": true,
+      "is_restricted": false,
+      "is_ultra_restricted": false,
+      "is_bot": false,
+      "is_app_user": false,
+      "updated": 1784050000,
+      "is_email_confirmed": true,
+      "who_can_share_contact_card": "EVERYONE"
+    }
+  },
+  "U05RORY": {
+    "ok": true,
+    "user": {
+      "id": "U05RORY",
+      "team_id": "T02ACME",
+      "name": "rory",
+      "deleted": false,
+      "color": "3c989f",
+      "real_name": "Rory Lane",
+      "tz": "America/Denver",
+      "tz_label": "Mountain Daylight Time",
+      "tz_offset": -21600,
+      "profile": {
+        "real_name": "Rory Lane",
+        "real_name_normalized": "Rory Lane",
+        "display_name": "rory",
+        "display_name_normalized": "rory",
+        "email": "rory@acme.example",
+        "team": "T02ACME",
+        "avatar_hash": "1a2b3c4d5e6f"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_primary_owner": false,
+      "is_restricted": false,
+      "is_ultra_restricted": false,
+      "is_bot": false,
+      "is_app_user": false,
+      "updated": 1784150000,
+      "is_email_confirmed": true,
+      "who_can_share_contact_card": "EVERYONE"
+    }
+  },
+  "U07DANA": {
+    "ok": true,
+    "user": {
+      "id": "U07DANA",
+      "team_id": "T02ACME",
+      "name": "dana",
+      "deleted": false,
+      "color": "d55aef",
+      "real_name": "Dana Meyer",
+      "tz": "America/Chicago",
+      "tz_label": "Central Daylight Time",
+      "tz_offset": -18000,
+      "profile": {
+        "real_name": "Dana Meyer",
+        "real_name_normalized": "Dana Meyer",
+        "display_name": "dana",
+        "display_name_normalized": "dana",
+        "email": "dana@acme.example",
+        "team": "T02ACME",
+        "avatar_hash": "6f5e4d3c2b1a"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_primary_owner": false,
+      "is_restricted": false,
+      "is_ultra_restricted": false,
+      "is_bot": false,
+      "is_app_user": false,
+      "updated": 1784120000,
+      "is_email_confirmed": true,
+      "who_can_share_contact_card": "EVERYONE"
+    }
+  },
+  "U08SIMON": {
+    "ok": true,
+    "user": {
+      "id": "U08SIMON",
+      "team_id": "T02ACME",
+      "name": "simon",
+      "deleted": false,
+      "color": "684b6c",
+      "real_name": "Simon Reed",
+      "tz": "America/Los_Angeles",
+      "tz_label": "Pacific Daylight Time",
+      "tz_offset": -25200,
+      "profile": {
+        "real_name": "Simon Reed",
+        "real_name_normalized": "Simon Reed",
+        "display_name": "simon",
+        "display_name_normalized": "simon",
+        "email": "simon@acme.example",
+        "team": "T02ACME",
+        "avatar_hash": "0f9e8d7c6b5a"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_primary_owner": false,
+      "is_restricted": false,
+      "is_ultra_restricted": false,
+      "is_bot": false,
+      "is_app_user": false,
+      "updated": 1784130000,
+      "is_email_confirmed": true,
+      "who_can_share_contact_card": "EVERYONE"
+    }
+  }
+}

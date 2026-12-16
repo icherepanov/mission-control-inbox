@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "messages": [
+    {
+      "type": "message",
+      "user": "U04DANE",
+      "ts": "1784278800.000102",
+      "thread_ts": "1784278800.000102",
+      "text": "Writer hire update: budget is approved, three candidates left. Open question is whether we hire a help center writer or keep the articles in-house with the support team."
+    },
+    {
+      "type": "message",
+      "user": "U04DANE",
+      "ts": "1784282400.000203",
+      "thread_ts": "1784278800.000102",
+      "text": "<@U02OWNER> should we hire the help center writer or keep it in-house? Need your call by Monday."
+    }
+  ]
+}

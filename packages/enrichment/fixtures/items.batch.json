@@ -1,0 +1,94 @@
+[
+  {
+    "id": "slack:C0EXAMPLE01:1752761000.123400",
+    "userId": "alex",
+    "source": "slack",
+    "kind": "mention",
+    "title": "#help-center",
+    "from": { "name": "Dane Foley", "externalId": "U0EXAMPLE02" },
+    "participants": ["Dane Foley", "Felix"],
+    "ts": 1784240100000,
+    "firstTs": 1784160000000,
+    "body": {
+      "snippet": "Dane Foley: should we hire a technical writer for the help center?",
+      "transcript": [
+        {
+          "from": "Dane Foley",
+          "ts": 1784160000000,
+          "text": "should we hire a technical writer for the help center? half of the articles are out of date"
+        },
+        {
+          "from": "Alex Montgomery",
+          "me": true,
+          "ts": 1784163600000,
+          "text": "let me read the open tickets first, I want to see which articles people ask about"
+        },
+        {
+          "from": "Dane Foley",
+          "ts": 1784240100000,
+          "text": "any update? I want to decide before Thursday so we can post the role next week"
+        }
+      ]
+    },
+    "urls": {
+      "canonical": "https://acme.slack.com/archives/C0EXAMPLE01/p1752761000123400",
+      "related": []
+    },
+    "sourceMeta": { "channel": "#help-center" },
+    "contentHash": "1000000001"
+  },
+  {
+    "id": "gmail:thread-example-0001",
+    "userId": "alex",
+    "source": "gmail",
+    "kind": "thread",
+    "title": "June webinar report + plan for July",
+    "from": { "name": "Anika Sharma", "email": "anika@harborworks.example" },
+    "participants": ["anika@harborworks.example", "alex@acme.example"],
+    "ts": 1784231400000,
+    "firstTs": 1784231400000,
+    "body": {
+      "snippet": "Hi Alex, attached is the June webinar report. Sign-ups are up 12% MoM. We need your sign-off on the July webinar plan by Monday.",
+      "full": "Hi Alex,\n\nAttached is the **June webinar report** for acme.example.\n\n## Highlights\n\n- Sign-ups **up 12% MoM** (318 vs 284)\n- 6 new questions for the FAQ, including [how to export a report](https://example.com/faq/export-report)\n- The replay page grew from 90 to 134 views\n\n## Needs your sign-off\n\nThe **July webinar plan** moves one session from Tuesday to Thursday so the European customers can join. We would also drop the two short sessions that few people watched to the end.\n\nPlease confirm by **Monday** so the speakers can block the time.\n\nBest,\nAnika Sharma\nHarbor Works\n"
+    },
+    "urls": {
+      "canonical": "https://mail.google.com/mail/u/0/#inbox/thread-example-0001",
+      "related": []
+    },
+    "sourceMeta": { "labels": ["INBOX", "UNREAD"] },
+    "contentHash": "1000000002"
+  },
+  {
+    "id": "linear:GRO-148",
+    "userId": "alex",
+    "source": "linear",
+    "kind": "issue_mine",
+    "title": "Report export columns renamed after release",
+    "from": { "name": "Jordan", "email": "jordan@acme.example" },
+    "participants": ["Jordan", "Felix"],
+    "ts": 1784238300000,
+    "firstTs": 1784206800000,
+    "body": {
+      "snippet": "Jordan: the export columns were renamed in the last release, the weekly report has dropped rows since Tuesday.",
+      "thread": [
+        {
+          "from": "Jordan",
+          "ts": 1784206800000,
+          "text": "the export columns were renamed in the last release, the weekly report has dropped rows since Tuesday"
+        },
+        {
+          "from": "Felix",
+          "ts": 1784238300000,
+          "text": "two customer reviews use those numbers, we need the column names confirmed today"
+        }
+      ],
+      "full": "## Problem\n\nThe last release renamed the `plan`/`seats` columns in the CSV export. The export kept running but the weekly report silently dropped rows.\n\n## Impact\n\n- Customer review numbers are too low since Tuesday\n- The trial length comparison cannot be read\n"
+    },
+    "urls": {
+      "canonical": "https://linear.app/acme/issue/GRO-148",
+      "related": []
+    },
+    "sourceMeta": { "priority": "urgent", "status": "In Progress" },
+    "contentHash": "1000000003"
+  }
+]

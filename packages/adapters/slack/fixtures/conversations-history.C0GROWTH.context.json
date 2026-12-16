@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "messages": [
+    {
+      "type": "message",
+      "user": "U03HELEN",
+      "ts": "1784278770.000122",
+      "text": "<@U08SIMON> great. drafting the recap page now"
+    },
+    {
+      "type": "message",
+      "user": "U08SIMON",
+      "ts": "1784278740.000121",
+      "text": "webinar is over, 41 people joined and the replay is up"
+    },
+    {
+      "type": "message",
+      "user": "U08SIMON",
+      "ts": "1784000000.000099",
+      "text": "<@U02OWNER> from last week: the webinar invites go out today"
+    }
+  ]
+}

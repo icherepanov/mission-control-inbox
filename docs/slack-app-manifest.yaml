@@ -1,0 +1,50 @@
+# Slack app manifest for Mission Control
+#   1. https://api.slack.com/apps → Create New App → From a manifest
+#   2. Pick your workspace, paste this file (YAML tab), Create
+#   3. Install to Workspace (an admin may have to approve it)
+# Then either copy the User OAuth Token (xoxp-…) from OAuth & Permissions and
+# paste it on the Connections page, or set up one-click connect for the whole
+# team: add your address under redirect_urls, and put the app's client id and
+# secret in SLACK_CLIENT_ID and SLACK_CLIENT_SECRET.
+#
+# User-token scopes only: no bot, no events. chat:write sends the replies you
+# approve. The other *:write scopes exist only to mark a conversation read when
+# you finish its card. The *:read ones tell the app what you already read in
+# Slack. files:read shows shared images; usergroups:read finds @group mentions.
+# The app never joins, archives or manages anything.
+
+display_information:
+  name: Mission Control
+  description: A private inbox for one person. Reads your mentions, DMs and threads; replies and read marks happen only when you say so.
+  background_color: "#4338ca"
+
+oauth_config:
+  # one-click connect needs your own https address here:
+  # redirect_urls:
+  #   - https://inbox.example.com/api/connections/slack/callback
+  # keep equal to USER_TOKEN_SCOPES in packages/adapters/slack/src/scopes.ts
+  # (packages/adapters/slack/test/scopes.test.ts checks it)
+  scopes:
+    user:
+      - search:read
+      - channels:history
+      - channels:read
+      - channels:write
+      - files:read
+      - groups:history
+      - groups:read
+      - groups:write
+      - im:history
+      - im:read
+      - im:write
+      - mpim:history
+      - mpim:read
+      - mpim:write
+      - users:read
+      - usergroups:read
+      - chat:write
+
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

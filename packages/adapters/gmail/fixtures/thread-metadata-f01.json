@@ -1,0 +1,86 @@
+{
+  "id": "198a2b3c4d5e6f01",
+  "historyId": "4821009",
+  "messages": [
+    {
+      "id": "m-101",
+      "threadId": "198a2b3c4d5e6f01",
+      "labelIds": ["INBOX", "IMPORTANT"],
+      "snippet": "Hi Alex, Following up on the invoice for the new illustrations. Can you confirm the two-part schedule by Friday?",
+      "historyId": "4820801",
+      "internalDate": "1784132062000",
+      "sizeEstimate": 5320,
+      "payload": {
+        "partId": "",
+        "mimeType": "multipart/alternative",
+        "filename": "",
+        "headers": [
+          { "name": "Subject", "value": "Website illustrations: invoice schedule" },
+          { "name": "From", "value": "Nora Blake <nora@pixelhub.example>" },
+          { "name": "Date", "value": "Wed, 15 Jul 2026 09:14:22 -0700" }
+        ],
+        "body": { "size": 0 }
+      }
+    },
+    {
+      "id": "m-102",
+      "threadId": "198a2b3c4d5e6f01",
+      "labelIds": ["SENT"],
+      "snippet": "Confirming two-part schedule. Will send the signed order tomorrow.",
+      "historyId": "4820902",
+      "internalDate": "1784224965000",
+      "sizeEstimate": 3110,
+      "payload": {
+        "partId": "",
+        "mimeType": "multipart/mixed",
+        "filename": "",
+        "headers": [
+          { "name": "Subject", "value": "Re: Website illustrations: invoice schedule" },
+          { "name": "From", "value": "Alex Montgomery <alex@acme.example>" },
+          { "name": "Date", "value": "Thu, 16 Jul 2026 11:02:45 -0700" }
+        ],
+        "body": { "size": 0 }
+      }
+    },
+    {
+      "id": "m-103",
+      "threadId": "198a2b3c4d5e6f01",
+      "labelIds": ["INBOX", "UNREAD", "IMPORTANT"],
+      "snippet": "Great, thanks! One more question about the file formats.",
+      "historyId": "4821005",
+      "internalDate": "1784300710000",
+      "sizeEstimate": 4870,
+      "payload": {
+        "partId": "",
+        "mimeType": "multipart/alternative",
+        "filename": "",
+        "headers": [
+          { "name": "Subject", "value": "Re: Website illustrations: invoice schedule" },
+          { "name": "From", "value": "Nora Blake <nora@pixelhub.example>" },
+          { "name": "Date", "value": "Fri, 17 Jul 2026 08:05:10 -0700" }
+        ],
+        "body": { "size": 0 }
+      }
+    },
+    {
+      "id": "m-104",
+      "threadId": "198a2b3c4d5e6f01",
+      "labelIds": ["SENT"],
+      "snippet": "Sent the order. Let me know.",
+      "historyId": "4821009",
+      "internalDate": "1784316600000",
+      "sizeEstimate": 2050,
+      "payload": {
+        "partId": "",
+        "mimeType": "text/plain",
+        "filename": "",
+        "headers": [
+          { "name": "Subject", "value": "Re: Website illustrations: invoice schedule" },
+          { "name": "From", "value": "Alex Montgomery <alex@acme.example>" },
+          { "name": "Date", "value": "Fri, 17 Jul 2026 12:30:00 -0700" }
+        ],
+        "body": { "size": 28 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "msg_EXAMPLE_unfenced",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-haiku-4-5",
+  "content": [
+    {
+      "type": "text",
+      "text": "[{\"id\":\"slack:C0EXAMPLE01:1752761000.123400\",\"gist\":\"Dane asks whether to hire a technical writer for the help center and wants a decision before Thursday.\",\"ask\":\"Decide on hiring the technical writer before Thursday\",\"action\":\"decide\",\"u\":2},{\"id\":\"gmail:thread-example-0001\",\"gist\":\"Anika from Harbor Works reports webinar sign-ups up 12% and needs sign-off on the July plan by Monday.\",\"ask\":\"Approve or amend the July webinar plan by Monday\",\"action\":\"approve\",\"u\":1},{\"id\":\"linear:GRO-148\",\"gist\":\"Jordan reports renamed export columns broke the weekly report; Felix needs the column names confirmed today.\",\"ask\":\"Confirm the plan/seats column names today\",\"action\":\"reply\",\"u\":3}]"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 2095,
+    "output_tokens": 441,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  }
+}

@@ -1,0 +1,1197 @@
+/* ============================================================
+ * The app's one stylesheet. How to change the look without surprises:
+ *
+ * - Every selector + property is declared ONCE per @media context, so the
+ *   declaration you find with grep is the one in effect. A test keeps it
+ *   that way (apps/web/test/css.test.ts): declaring it again fails it.
+ * - It grew in restyle passes, top to bottom: base components, then the
+ *   glass, Apple and card-polish passes, the mobile layer, the "Steel"
+ *   pass, the assistant inbox, and last the current-look layer. A later pass wins over an earlier one at equal
+ *   specificity; a more specific selector (html[data-theme] …) wins over
+ *   both. If an edit seems to do nothing, look for the same property on a
+ *   more specific selector, or on the same selector in a later pass.
+ * - Colors are tokens (--bg, --ink, --accent …) set per theme right below.
+ *   Change a color by its token, not per component.
+ * - Tailwind ships utilities only (no preflight); this file owns base
+ *   element styling.
+ * ============================================================ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* ================= tokens ================= */
+/* Type: Inter Variable (layout.tsx sets --font-inter on <html>) with the
+ * "cv01" and "ss03" alternates and optical sizes (font-optical-sizing), on
+ * the weight scale 400 text, 510 medium, 590 semibold, 680 bold (--fw-*).
+ * Monospace is the system's, on short labels and keycaps only. */
+/* Palette. Light: a white work surface, a pale cool panel beside it,
+ * near-black ink, one violet accent that marks the current row and the
+ * primary action. Dark: the same structure on soft charcoal. Priority colors
+ * stay quiet. One grey for secondary text (--faint is --muted): a lighter one
+ * fails WCAG AA on hints, ages and help text. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F7F9; --card: #FFFFFF; --ink: #1C1D21; --body: #3D3F46; --muted: #686B74; --faint: var(--muted);
+  --line: #E6E8EC; --field: #8F929A; --chip: #F1F2F5; --headfoot: #FFFFFF;
+  --accent: #5B5CE2; --accent-ink: #4848C9; --accent-soft: #EFEFFD; --accent-border: #C9C9F6;
+  --msg: #F6F7F9; --msgme: #F1F1FD;
+  --p0: #C2413B; --p0-bg: #FCEDEC; --p1: #8A5A0B; --p1-bg: #FBF1DE; --p2: #6E717A; --p2-bg: #F1F2F5;
+  --auto: #6E717A; --auto-bg: #F1F2F5; --ok: #1F7A4D; --ok-bg: #E6F4EC;
+  --shadow: 0 1px 2px rgba(16, 17, 20, .05), 0 6px 18px -8px rgba(16, 17, 20, .12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141519; --card: #1C1D22; --ink: #EDEDF0; --body: #C9CAD1; --muted: #9A9CA6; --faint: var(--muted);
+  --line: #2C2E35; --field: #6B6E78; --chip: #25262C; --headfoot: #1C1D22;
+  --accent: #9294F7; --accent-ink: #A9ABFA; --accent-soft: #26264A; --accent-border: #45468A;
+  --msg: #222329; --msgme: #24243F;
+  --p0: #EF8F8A; --p0-bg: #3A2324; --p1: #E3C27A; --p1-bg: #352C1C; --p2: #9A9CA6; --p2-bg: #25262C;
+  --auto: #8E909A; --auto-bg: #212227; --ok: #8FD9AE; --ok-bg: #1E3127;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -10px rgba(0, 0, 0, .55);
+}
+* { box-sizing: border-box }
+html, body { margin: 0; padding: 0; height: 100% }
+body { color: var(--ink);
+  font: 0.9375rem/1.55 var(--font-sans);
+  display: flex; flex-direction: column; transition: background .15s;
+}
+a { color: var(--accent); text-decoration: none }
+a[data-link] { border-bottom: 1px dashed var(--accent); cursor: pointer }
+a[data-link]:hover { background: var(--accent-soft) }
+button {
+  font: inherit;
+}
+button:disabled { opacity: .5; cursor: default }
+button:disabled:hover { border-color: var(--line); filter: none }
+button.ghost:hover { filter: none }
+.kbd {
+  display: inline-block; text-align: center; margin-left: 6px;
+}
+button.primary .kbd { border-color: currentColor }
+
+/* ---------- header ---------- */
+header { flex: none; padding: 0 24px }
+.hrow { display: flex; align-items: center; gap: 12px; padding: 13px 0 8px }
+.hrow h1 { font-family: var(--font-display); font-size: 1rem; margin: 0; font-weight: var(--fw-bold) }
+.spacer { flex: 1 }
+.tabs { display: flex; gap: 2px; overflow-x: auto }
+.tab {
+  border: 0; background: transparent; padding: 7px 12px 9px; font-size: 0.9375rem; color: var(--muted);
+  border-bottom: 2px solid transparent; border-radius: 0; white-space: nowrap;
+}
+.tab:hover { color: var(--ink); background: transparent; filter: none }
+.tab.on { color: var(--ink); font-weight: var(--fw-semibold); border-bottom-color: var(--accent) }
+.tab .n { margin-left: 5px }
+.tab .n.hot { background: var(--p0-bg); color: var(--p0) }
+
+/* ---------- stage ---------- */
+#stage { flex: 1; flex-direction: column; padding: 14px 18px 10px }
+
+.bigcard {
+  position: relative; width: min(920px, 94vw); max-height: 100%; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+}
+@keyframes cardin { from { opacity: .4; transform: translateY(5px) } to { opacity: 1; transform: none } }
+.chead { flex: none; padding: 24px 32px 0 }
+.meta { display: flex; align-items: center; gap: 9px; flex-wrap: wrap }
+.src {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 5px;
+}
+.src svg { opacity: .95 }
+.who { font-weight: var(--fw-bold); color: var(--ink) }
+.agechip { font-weight: var(--fw-semibold); color: var(--ink) }
+/* the outside sender's company, next to their name */
+.fromorg { color: var(--muted); font-weight: var(--fw-medium) }
+/* the Linear issue's CURRENT status — same chip metrics as .pr; color says
+   the state class at a glance (closed reads green/red without reading) */
+.stchip { font-weight: var(--fw-semibold); letter-spacing: .4px; text-transform: uppercase; white-space: nowrap }
+.stchip.st-triage { background: var(--p1-bg); color: var(--p1) }
+.stchip.st-backlog, .stchip.st-unstarted, .stchip.st-other { background: var(--chip); color: var(--muted) }
+.stchip.st-started { background: var(--accent-soft); color: var(--accent-ink) }
+.stchip.st-completed { background: var(--ok-bg); color: var(--ok) }
+.stchip.st-canceled { background: var(--p0-bg); color: var(--p0) }
+.headline { margin: 16px 0 0; color: var(--ink) }
+.headline.pend { color: var(--muted); font-weight: var(--fw-medium) }
+.timeline { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 14px }
+.timeline .tl-sep { color: var(--faint) }
+/* a Linear task's deadline, the first line of its card: solid red when it is
+   overdue or due today, amber for the next three days, the accent after */
+.duebar {
+  display: inline-flex; align-items: baseline; gap: 10px; margin: 0 0 14px; padding: 6px 14px; border-radius: 8px;
+  font-size: 1rem; line-height: 1.35; background: var(--accent-soft); color: var(--accent-ink);
+}
+.duebar b { font-weight: var(--fw-bold) }
+.duebar .duedate { font-weight: var(--fw-medium) }
+.duebar.warn { background: var(--p1-bg); color: var(--p1) }
+.duebar.crit { background: var(--p0); color: var(--card) }
+.pbody { flex: 1; min-height: 130px; overflow-y: auto; padding: 14px 32px 14px; color: var(--body) }
+/* one-screen flow (no tabs) */
+.flowsec { margin-top: 14px }
+.flowlabel { font-weight: var(--fw-bold); text-transform: uppercase; color: var(--faint); margin-bottom: 7px }
+.attachlist { display: flex; flex-direction: column; gap: 6px }
+.attachitem { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--line); background: var(--card); color: var(--accent-ink); text-decoration: none; font-weight: var(--fw-medium); cursor: pointer; transition: border-color .15s, background .15s }
+.attachitem:hover { border-color: var(--accent); background: var(--accent-soft) }
+.attachitem .attachicon { color: var(--accent); font-weight: var(--fw-bold); flex: none }
+.attachitem .attachtitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.showmore { margin-top: 8px; font-size: 0.8125rem }
+.rawsec { margin-top: 14px; padding-top: 10px }
+.rawsec > summary { font-weight: var(--fw-semibold); color: var(--muted); display: inline-flex; align-items: center; gap: 6px;
+}
+.rawsec > summary::before { content: "▸"; font-size: 0.6875rem; color: var(--faint); transition: transform .12s }
+.rawsec[open] > summary::before { transform: rotate(90deg) }
+.rawsec > summary:hover { color: var(--ink) }
+.rawsec[open] { padding-bottom: 6px }
+.rawsec > .md, .rawsec > .chat, .rawsec > .inlineload { margin-top: 10px }
+.emailfull { display: flex; flex-direction: column; gap: 12px; margin-top: 10px }
+.emailmsg .h { font-size: 0.7812rem; color: var(--faint); margin-bottom: 5px }
+.emailmsg .h b { color: var(--muted); font-weight: var(--fw-bold) }
+/* always white: emails are designed against white, whatever the app theme */
+.emailframe { display: block; width: 100%; border: 1px solid var(--line); background: #fff }
+.ticketlink { color: var(--muted); font-weight: var(--fw-semibold); text-decoration: none; border-bottom: 1px dotted var(--faint) }
+.ticketlink:hover { color: var(--ink) }
+.pbody .plainer { white-space: pre-wrap }
+.pbody .brief { color: var(--body); margin: 0 0 4px }
+.headbrief { color: var(--body); margin: 12px 0 0 }
+/* the few facts that decide the card, under its line */
+.facts { margin: 12px 0 0; padding: 0 0 0 18px; color: var(--body); font-size: 0.9375rem; line-height: 1.5; display: flex; flex-direction: column; gap: 4px }
+.facts li::marker { color: var(--faint) }
+.factlabel { color: var(--ink); font-weight: var(--fw-semibold) }
+.whyline { color: var(--faint); font-size: 0.7812rem; margin-top: 10px }
+.chat { display: flex; flex-direction: column; gap: 9px }
+.msg { padding: 11px 15px }
+.msg .h { color: var(--faint); margin-bottom: 3px }
+.msg .h b { color: var(--muted); font-weight: var(--fw-bold) }
+.msg .b { white-space: pre-wrap; color: var(--body) }
+/* what this message shared, under the text that came with it */
+.msgmedia { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; align-items: flex-start }
+.msgmedia img { max-width: 240px; max-height: 180px; border-radius: 9px; border: 1px solid var(--line); object-fit: cover; display: block; background: var(--card) }
+.msgmedia a:hover img { border-color: var(--accent) }
+.msgmedia .attachitem { font-size: 0.8438rem; padding: 6px 11px }
+.msgmedia .imgbroken { max-width: 240px; color: var(--muted); font-weight: var(--fw-medium) }
+.msgmedia .imgbroken .attachicon { color: var(--faint) }
+/* a clip a teammate shared, playing where it was shared. Sized like the image
+   previews next to it, but never cropped: object-fit: cover on a video hides
+   whatever is at the edges of the frame, which on a screen recording is the
+   part being pointed at. */
+/* width is fixed rather than max: as a flex item the player would otherwise
+   shrink to the intrinsic size of its poster frame, and a small or missing
+   poster collapsed it to a thumbnail nobody could watch. aspect-ratio gives it
+   a shape before any metadata has loaded, so the card does not reflow when
+   playback starts. */
+.msgvid { display: flex; flex-direction: column; gap: 4px; flex: 0 0 auto; width: 320px; max-width: 100% }
+.msgvid video { width: 100%; aspect-ratio: 16 / 9; border-radius: 9px; border: 1px solid var(--line); background: #000; display: block; object-fit: contain }
+.msgvid .vidsrc { font-size: 0.75rem; color: var(--faint); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.msgvid .vidsrc:hover { color: var(--accent) }
+.cardimgs .msgvid { max-width: 340px }
+.md h1, .md h2, .md h3 { font-size: 0.9688rem; margin: 14px 0 5px; font-weight: var(--fw-bold); color: var(--ink) }
+.md p { margin: 7px 0 }
+.md ul { margin: 5px 0 9px 20px; padding: 0 }
+.md li { margin: 4px 0 }
+.md b { color: var(--ink) }
+.md code { background: var(--chip); border-radius: 4px; padding: 0 5px; font-family: var(--font-mono); font-size: 0.8125rem }
+.inlineload { display: flex; align-items: center; gap: 9px; color: var(--faint); font-size: 0.8438rem; padding: 10px 0 }
+.minispin { width: 15px; height: 15px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: sp .7s linear infinite }
+@keyframes sp { to { transform: rotate(360deg) } }
+
+.cfoot { flex: none; display: flex; align-items: center; flex-wrap: wrap }
+
+.waitmenu { flex: none; display: flex; gap: 9px; align-items: center; background: var(--p1-bg); border-top: 1px solid var(--line); padding: 11px 24px; color: var(--p1) }
+.waitmenu button b { font-weight: var(--fw-bold); margin-right: 5px; color: var(--p1) }
+
+.empty { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); text-align: center; font-size: 0.9375rem }
+.empty .big { width: 64px; height: 64px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); display: flex; align-items: center; justify-content: center; font-size: 1.875rem }
+.empty h2 { margin: 4px 0 0; font-size: 1.1875rem; color: var(--ink) }
+
+footer {
+  flex: none; padding: 10px 24px;
+  display: flex; flex-wrap: wrap;
+}
+footer .k .kbd { margin: 0 4px 0 0 }
+
+/* rows of a compact list: the keys sheet sections */
+
+.qsec { font-size: 0.7188rem; font-weight: var(--fw-semibold); text-transform: uppercase; color: var(--faint); margin: 14px 4px 6px; display: flex; align-items: center; gap: 8px }
+.qrow { display: flex; gap: 9px; align-items: center; border: 1px solid transparent; padding: 8px 9px; cursor: pointer; color: var(--body) }
+.qrow:hover { background: var(--chip); border-color: var(--line) }
+.qrow.cur { background: var(--accent-soft); border-color: var(--accent-border) }
+.qrow .dot { width: 8px; height: 8px; border-radius: 50%; flex: none }
+.dot.P0 { background: var(--p0) } .dot.P1 { background: var(--p1) } .dot.P2 { background: var(--p2) } .dot.AUTO { background: var(--auto) }
+.qrow .qt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.qrow .qt b { font-weight: var(--fw-bold); color: var(--ink) }
+.qrow .qa { color: var(--faint); flex: none; font-size: 0.75rem }
+
+/* ---------- login + secondary pages (same token system) ---------- */
+.loginwrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px }
+.logincard { width: min(380px, 94vw); padding: 30px 28px; display: flex; flex-direction: column; gap: 14px; text-align: center }
+.logincard h1 { margin: 0; font-size: 1.1875rem }
+.logincard p { margin: 0; color: var(--muted); font-size: 0.8438rem }
+
+.pagewrap { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 18px 40px; display: flex; flex-direction: column; align-items: center }
+.pagecard { width: min(800px, 96vw); padding: 24px; margin-bottom: 16px }
+.pagecard h2 { margin: 0 0 6px; font-size: 1.0312rem; display: flex; align-items: center }
+.pagecard h2 .connicon { margin-right: 8px }
+.pagecard .hint { font-size: 0.7812rem; color: var(--faint) }
+.pagecard table { width: 100%; border-collapse: collapse; font-size: 0.8438rem; margin-top: 10px }
+.pagecard th { text-align: left; color: var(--faint); font-size: 0.7188rem; text-transform: uppercase; letter-spacing: .5px; padding: 6px 8px; border-bottom: 1px solid var(--line) }
+.pagecard th.ws-who { color: inherit; font-size: inherit; text-transform: none; letter-spacing: normal }
+.pagecard td { padding: 7px 8px; border-bottom: 1px solid var(--line); color: var(--body); vertical-align: top }
+.rowline { display: flex; gap: 8px; align-items: center; margin-top: 13px; flex-wrap: wrap }
+.pagecard label { display: block; font-size: 0.7812rem; font-weight: var(--fw-semibold); color: var(--muted); margin: 13px 0 4px }
+.conninput { width: 100%; border: 1px solid var(--field); padding: 7px 10px; font: 0.8125rem/1.5 ui-monospace, Menlo, monospace; background: var(--card); color: var(--ink) }
+.conninput::placeholder { color: var(--faint); font-family: inherit }
+
+/* ---------- triage errors ---------- */
+.triage-err { color: var(--p0); font-size: 0.8438rem; font-weight: var(--fw-semibold) }
+
+/* ---------- the drafted reply on an invoice or invite card ---------- */
+.voiceto { font-size: 0.875rem; color: var(--body); background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 8px; padding: 7px 12px }
+.voiceto b { color: var(--ink) }
+.voicedraft { width: 100%; border: 1px solid var(--line); padding: 12px 14px; background: var(--card); color: var(--ink); resize: vertical }
+.voicedraft:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft) }
+/* ===== the orb: a live, mic-reactive thinking/listening indicator =====
+ * --level (0..1) is written every animation frame from the mic while
+ * recording; the core scales/brightens and the ring expands with it. In
+ * the thinking state it morphs on its own. */
+.vorb { position: relative; width: 92px; height: 92px; display: grid; place-items: center; --level: 0 }
+.vorb.listening { cursor: pointer }
+.vorb-core {
+  width: 52px; height: 52px; border-radius: 50%;
+  animation: vorb-breathe 3.4s ease-in-out infinite;
+}
+.vorb.listening .vorb-core {
+  transform: scale(calc(1 + var(--level) * .55));
+  box-shadow: 0 0 calc(22px + var(--level) * 34px) calc(3px + var(--level) * 6px) color-mix(in srgb, var(--accent) 60%, transparent);
+  transition: transform .07s linear, box-shadow .07s linear;
+}
+.vorb-ring {
+  position: absolute; width: 52px; height: 52px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.vorb.listening .vorb-ring {
+  transform: scale(calc(1.25 + var(--level) * 1.05));
+  opacity: calc(.22 + var(--level) * .6);
+  transition: transform .1s linear, opacity .1s linear;
+}
+.vorb.thinking .vorb-core { animation: vorb-think 1.7s ease-in-out infinite }
+.vorb.thinking .vorb-ring { border-style: dashed; animation: vorb-spin 3.2s linear infinite }
+@keyframes vorb-breathe { 0%, 100% { filter: brightness(1) } 50% { filter: brightness(1.16) } }
+@keyframes vorb-think {
+  0%, 100% { transform: scale(1); border-radius: 50% }
+  50% { transform: scale(1.12); border-radius: 47% 53% 51% 49% / 52% 48% 52% 48% }
+}
+@keyframes vorb-spin { to { transform: rotate(360deg) } }
+
+/* ---------- tuning: the personal interview ---------- */
+/* a mic that sits in a row of controls, and the same mic taking the floor */
+.microw { display: inline-flex; align-items: center; gap: 8px }
+.micpane { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 0 }
+.micpane .vorb { width: 56px; height: 56px }
+.micpane .vorb-core, .micpane .vorb-ring { width: 34px; height: 34px }
+.micpane.big .vorb { width: 84px; height: 84px }
+.micpane.big .vorb-core, .micpane.big .vorb-ring { width: 48px; height: 48px }
+.micpane .vwave { height: 22px }
+/* the same flow inside the onboarding card, where .pagecard's label/hint sizing
+ * does not reach: without this the interview renders at body size and the step
+ * turns into a wall of text */
+.tune-plain { width: 100% }
+.tune-plain label { display: block; font-size: 0.7812rem; font-weight: var(--fw-semibold); color: var(--muted); margin: 13px 0 4px }
+.tune-plain .hint, .tune-sec .hint { font-size: 0.7812rem; line-height: 1.5; color: var(--faint) }
+.tune-plain input, .tune-plain textarea { font-size: 0.9062rem }
+.tune-plain input { border: 1px solid var(--field); padding: 8px 11px; background: var(--card); color: var(--ink) }
+.tune-freeform { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px }
+.tune-note { margin-top: 10px; font-size: 0.875rem; color: var(--accent-ink); padding: 9px 13px }
+.tune-sec { padding: 14px 0; border-bottom: 1px solid var(--line) }
+.tune-sec:last-of-type { border-bottom: 0 }
+.tune-sec > label { margin-top: 0 }
+
+/* live waveform under the orb — 28 bars, height driven from the mic */
+.vwave { display: flex; align-items: center; gap: 3px; height: 30px }
+.vwave i {
+  width: 3px; height: 100%; border-radius: 3px; transform: scaleY(.12); transform-origin: center;
+  background: color-mix(in srgb, var(--accent) 70%, transparent); transition: transform .07s linear;
+}
+
+/* ================= liquid glass material ================= */
+:root {
+  --font-sans: var(--font-inter), "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --fw-medium: 510; --fw-semibold: 590; --fw-bold: 680;
+  --font-display: var(--font-sans); --glass-blur: 24px; --spring: cubic-bezier(.32, .72, .28, 1.02) }
+.glass {
+  background: color-mix(in srgb, var(--card) 74%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.8);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.8);
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- onboarding ---------- */
+.ob-wrap {
+  flex: 1; min-height: 0; overflow-y: auto; display: flex;
+  align-items: flex-start; justify-content: center; padding: 6vh 18px 60px;
+}
+.ob-card {
+  width: min(680px, 96vw); padding: 30px 38px 34px;
+  animation: ob-in .4s var(--spring);
+}
+@keyframes ob-in { from { opacity: 0; transform: scale(.96) translateY(8px) } to { opacity: 1; transform: none } }
+.ob-steps { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 22px }
+.ob-step {
+  font-size: 0.7188rem; font-weight: var(--fw-semibold); letter-spacing: .04em; color: var(--faint);
+  padding: 3px 10px; border: 1px solid transparent;
+}
+.ob-step.on { color: var(--accent-ink); background: var(--accent-soft); border-color: var(--accent-border) }
+.ob-step.done { color: var(--muted) }
+.ob-step.done::before { content: "✓ "; color: var(--ok) }
+.ob-title { margin: 4px 0 10px; font-weight: var(--fw-bold) }
+.ob-h2 { margin: 4px 0 8px; font-weight: var(--fw-bold) }
+.ob-lead { font-size: 1.0625rem; line-height: 1.65; color: var(--body); margin: 0 0 14px }
+.ob-points { margin: 8px 0 18px; padding-left: 20px; font-size: 0.9688rem; line-height: 1.7; color: var(--body) }
+.ob-points li { margin: 8px 0 }
+.ob-hint { font-size: 0.875rem; color: var(--muted); margin: 0 0 16px }
+.ob-label { display: block; font-size: 0.8438rem; font-weight: var(--fw-semibold); color: var(--muted); margin: 14px 0 }
+.ob-opt { font-weight: 400; color: var(--faint) }
+.ob-input {
+  display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 0.9688rem;
+  padding: 10px 14px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 60%, transparent); color: var(--ink);
+  transition: border-color .15s, box-shadow .15s;
+}
+.ob-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft) }
+.ob-help { display: block; font-size: 0.7812rem; color: var(--faint); margin-top: 5px; font-weight: 400 }
+.ob-row { display: flex; gap: 8px; align-items: center; margin-top: 6px }
+.ob-row .ob-input { margin-top: 0; flex: 1 }
+.ob-conn { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); padding: 14px 0 }
+.ob-connhead { display: flex; align-items: center; gap: 10px; font-size: 0.9688rem }
+.ob-connhead .ob-connicon { margin-right: -3px }
+.ob-status { font-size: 0.7812rem; font-weight: var(--fw-semibold); color: var(--faint) }
+.ob-status.ok { color: var(--ok) }
+.ob-status.fail { color: var(--p0) }
+.ob-status.testing { color: var(--p1) }
+.ob-actions { display: flex; gap: 10px; align-items: center; margin-top: 20px }
+.ob-syncres { font-size: 0.9062rem; color: var(--accent-ink); margin-top: 14px; font-weight: var(--fw-medium) }
+
+/* ================= Liquid Glass layer =================
+ * Apple's 2025 design language, adapted for the web: translucent
+ * materials over an ambient background, concentric radii, springy
+ * micro-motion. Overrides the base surfaces above. */
+
+header {
+  border-bottom-color: color-mix(in srgb, var(--line) 70%, transparent);
+}
+footer {
+  border-top-color: color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.bigcard {
+  border-color: color-mix(in srgb, var(--line) 75%, transparent);
+  animation: cardin .32s var(--spring);
+}
+@keyframes cardin { from { opacity: 0; transform: translateY(10px) scale(.985) } to { opacity: 1; transform: none } }
+.cfoot { border-top-color: color-mix(in srgb, var(--line) 70%, transparent) }
+#toast {
+  transition: opacity .25s, transform .3s var(--spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bigcard,
+.ob-card { animation: none }
+  #toast { transition: none }
+  .vorb-core, .vorb-ring, .vwave i { animation: none !important }
+}
+
+/* ================= Apple finish layer =================
+ * Pill controls, SF-style tracking, calmer chrome — the final
+ * cascade layer, wins over everything above. */
+h1, h2 { letter-spacing: -.02em }
+.tab { transition: color .15s; letter-spacing: -.012em }
+/* smooth theme switch */
+body, header, footer, .bigcard, .cfoot, button { transition-property: background, background-color, border-color, color, transform, filter; transition-duration: .18s }
+/* quiet link buttons in the header */
+header .ghost, footer a { letter-spacing: -.01em }
+
+/* ================= card-polish layer (final) ================= */
+
+/* footer controls centered, no auto-pushed right cluster */
+.cfoot { gap: 8px 10px }
+
+/* ---------- profile menu (single header control) ---------- */
+.pm { position: relative; display: flex; align-items: center }
+.pm-avatar {
+  width: 30px; height: 30px; padding: 0; overflow: hidden; cursor: pointer; display: grid; place-items: center;
+}
+.pm-avatar:hover { transform: scale(1.06); filter: none; box-shadow: 0 0 0 3px var(--accent-soft) }
+.pm-avatar img { width: 100%; height: 100%; object-fit: cover; display: block }
+.pm-initials { font-size: 12px; font-weight: var(--fw-bold); color: var(--muted); font-family: var(--font-mono) }
+.pm-avatar.syncing { box-shadow: 0 0 0 2px var(--accent) }
+.pm-menu {
+  position: absolute; top: 40px; right: 0; z-index: 70; width: max-content; min-width: 244px; max-width: min(92vw, 30em); overflow: hidden;
+}
+@keyframes pm-in { from { opacity: 0; transform: scale(.94) translateY(-6px) } to { opacity: 1; transform: none } }
+.pm-head { padding: 10px 12px 8px }
+.pm-name { font-size: 0.875rem; color: var(--ink) }
+.pm-email { font-size: 0.75rem; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.pm-item {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; background: transparent; padding: 9px 12px; color: var(--body); text-align: left; text-decoration: none;
+}
+.pm-item:hover { filter: none }
+.pm-item:disabled { opacity: .55; cursor: default }
+.pm-item .pm-hint { font-size: 0.75rem; color: var(--faint); font-weight: var(--fw-medium) }
+.pm-sep { height: 1px; background: color-mix(in srgb, var(--line) 70%, transparent); margin: 5px 8px }
+
+/* ================= clean-card + real-frost layer (final override) ================= */
+
+/* clean card: no colored spine on the left */
+.bigcard { border-left-width: 1px }
+
+/* keycaps that read as real keys */
+footer .k { display: inline-flex; gap: 2px }
+
+/* ================= centered top bar (final) ================= */
+/* one row: empty left spacer | centered tabs | avatar right */
+.hbar {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 12px; padding: 10px 0;
+}
+.hbar .tabs { grid-column: 2; justify-content: center; overflow: visible; gap: 4px }
+.hbar-side { min-width: 0 }
+/* the active tab reads as a soft segmented pill, not just an underline */
+.hbar .tab { border-bottom: 0 }
+.hbar .tab.on { border-bottom: 0;
+}
+@media (max-width: 700px) {
+  .hbar { grid-template-columns: 1fr auto; }
+  .hbar-side:first-child { display: none }
+  .hbar .tabs { grid-column: 1; justify-content: flex-start; overflow-x: auto }
+}
+
+/* the invoice decision: the answers wrap on a narrow card rather than
+   squeezing, because each button carries the literal reply text */
+.invoicesec .invoicerow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px }
+/* .hint is only ever styled nested (.pagecard .hint, .tune-plain .hint), so it
+   needs its own rule here or it paints as unstyled body text */
+.invoicesec .hint { font-size: 0.7812rem; color: var(--faint); line-height: 1.45 }
+.routechip { display: flex; align-items: center; gap: 14px; padding: 10px 14px; margin-bottom: 4px }
+.routechip-main { flex: 1; min-width: 0 }
+.routechip-line { font-size: 0.9062rem; color: var(--body); margin-top: 2px }
+.routechip-line b { color: var(--ink) }
+.routechip-why { font-size: 0.8125rem; color: var(--faint); margin-top: 2px }
+.routechip-btn { flex-shrink: 0 }
+.routechip-split { font-size: 0.8125rem; color: #8F5200; margin-top: 4px; font-weight: var(--fw-medium) }
+html[data-theme="dark"] .routechip-split { color: #e8a94f }
+
+.routechip-thinking { color: var(--faint); font-size: 0.8125rem; padding: 4px 0 }
+.attachmeta { color: var(--faint); font-weight: 400 }
+/* list editors (tuning): a token with an × instead of a mono textarea */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 }
+.chip { display: inline-flex; align-items: center; gap: 5px; background: var(--chip); border: 1px solid var(--line); padding: 3px 6px 3px 11px; color: var(--ink) }
+.chip-x { border: 0; background: transparent; color: var(--faint); font-size: 0.9375rem; line-height: 1; padding: 0 4px; border-radius: 999px; cursor: pointer }
+.chip-x:hover { color: var(--p0); background: transparent; filter: none }
+
+/* meeting invitation: the slot, the day around it, and the answer */
+.invite { padding: 10px 14px; margin-bottom: 4px }
+.invhead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px }
+.invtag { font-size: 0.7188rem; font-weight: var(--fw-bold); letter-spacing: .06em; text-transform: uppercase; color: var(--accent) }
+.invwhen { font-size: 0.9375rem; font-weight: var(--fw-semibold); color: var(--ink); font-variant-numeric: tabular-nums }
+.invfaint { font-size: 0.8125rem; color: var(--faint) }
+.invmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.8438rem; color: var(--body); margin-top: 3px }
+.invmeta b { color: var(--ink) }
+.invopt { color: var(--faint) }
+.invlink { color: var(--accent); text-decoration: none; margin-left: auto }
+.invverdict { margin-top: 8px; font-size: 0.8438rem; font-weight: var(--fw-semibold) }
+.invverdict-clash { color: var(--p1) }
+.invverdict-free { color: var(--ok, #2e9e5b) }
+.invday { margin-top: 9px; border-top: 1px solid var(--line); padding-top: 8px }
+.invrow { display: flex; align-items: center; gap: 10px; padding: 3px 0; font-size: 0.8438rem; min-width: 0 }
+.invtime { font-variant-numeric: tabular-nums; color: var(--muted); flex: none; min-width: 96px }
+.invtitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--body) }
+.invrow-this { font-weight: var(--fw-semibold) }
+.invrow-this .invtime, .invrow-this .invtitle { color: var(--ink) }
+.invrow-clash .invtime, .invrow-clash .invtitle { color: var(--p1) }
+.invthis { font-size: 0.7188rem; font-weight: var(--fw-bold); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); flex: none }
+.invactions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 9px }
+.invanswer { font-size: 0.8125rem; color: var(--muted); margin-right: 2px }
+.invpropose { margin-left: auto }
+.invpanel { margin-top: 9px; border-top: 1px solid var(--line); padding-top: 9px }
+.invslots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 9px }
+.invslot { border: 1px solid var(--line); background: transparent; padding: 4px 12px; color: var(--body); cursor: pointer; font-variant-numeric: tabular-nums }
+.invslot:hover { border-color: var(--accent) }
+.invslot-on { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: var(--fw-semibold) }
+.invdraft { width: 100%; border: 1px solid var(--line); padding: 9px 11px; font: inherit; font-size: 0.875rem; line-height: 1.45; color: var(--ink); background: var(--card, var(--bg)); resize: vertical }
+.invdraft:focus { outline: none; border-color: var(--accent) }
+.invsendrow { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap }
+/* next-meeting corner: clock · title · countdown · Join */
+.calbox { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0 }
+.calchip { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: transparent; padding: 4px 12px; color: var(--body); cursor: pointer; max-width: 340px; min-width: 0; text-decoration: none }
+.calchip:hover { border-color: var(--accent) }
+.calchip-soon { border-color: var(--accent); background: var(--accent-soft) }
+.calchip-warn { color: var(--p1) }
+.calclock { font-variant-numeric: tabular-nums; font-weight: var(--fw-bold); color: var(--ink) }
+.calsep { color: var(--faint) }
+.caltitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0 }
+.calwhen { color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums }
+.calfree { color: var(--faint) }
+.caljoin { padding: 4px 14px }
+.calmenu { position: absolute; z-index: 60; min-width: 320px; padding: 12px 14px }
+.calrow { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 0.8438rem; min-width: 0 }
+.caltime { font-variant-numeric: tabular-nums; font-weight: var(--fw-semibold); color: var(--ink) }
+.caljoin-sm { margin-left: auto; flex-shrink: 0 }
+/* a meeting with no call link: same slot and box metrics as the Join button,
+ * so the agenda keeps one right edge, but muted and not clickable */
+.calnocall {
+  margin-left: auto; flex-shrink: 0; color: var(--faint); font-size: 0.8438rem;
+  padding: 5px 11px; border: 1px solid transparent; line-height: 1.35; white-space: nowrap;
+}
+/* freshness chip: the sync status IS the sync button */
+.syncchip { padding: 4px 12px; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums }
+.syncchip-ok { border-color: color-mix(in srgb, var(--ok, #2e9e5b) 40%, transparent) }
+.syncchip-stale { color: var(--p1); border-color: color-mix(in srgb, var(--p1) 45%, transparent) }
+.syncchip-busy { color: var(--muted) }
+.syncchip-update { color: var(--accent); border-color: var(--accent); font-weight: var(--fw-semibold) }
+/* a source lane that is failing — persistent, and a link to /connections */
+.syncchip-broken { border-color: #d99; font-weight: var(--fw-semibold); text-decoration: none }
+/* a lane that works with one feature off (a missing scope): amber, not red */
+.syncchip-warn { border-color: var(--p1); font-weight: var(--fw-semibold) }
+html[data-theme="dark"] .syncchip-broken { color: #ff9d99; border-color: #7a3532; background: #2a1514 }
+.hbar-right { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 8px; justify-content: flex-end }
+/* inline task images — visible without a single click */
+.cardimgs { display: flex; flex-wrap: wrap; gap: 8px }
+.cardimgs img { max-width: 260px; max-height: 200px; border-radius: 10px; border: 1px solid var(--line); object-fit: cover; display: block }
+.cardimgs a:hover img { border-color: var(--accent) }
+/* a preview that could not load: a chip in the image row, still openable */
+.cardimgs .imgbroken { max-width: 260px; font-size: 0.8438rem; font-weight: var(--fw-medium); color: var(--muted) }
+.cardimgs .imgbroken .attachicon { color: var(--faint) }
+
+/* ================= mobile layer (final) =================
+ * The phone build of the same app: one card filling the screen, a 2x2
+ * thumb-sized action grid, the queue as a bottom sheet, and everything
+ * keyboard-flavored gone. Layout keys off width (<=700px); touch
+ * affordances key off (pointer: coarse) so an iPad in a wide window
+ * still gets big targets and no keycaps. */
+
+/* helpers usable anywhere: render only on one side of the 700px line */
+
+html { -webkit-text-size-adjust: 100%; font-size: calc(100% * var(--text-scale, 1)) }
+button, .tab, .qrow { touch-action: manipulation }
+
+/* viewport-fit=cover applies on EVERY device, not just narrow ones: an iPad
+ * in standalone and an iPhone held sideways are wider than 700px, so the
+ * notch/status-bar compensation must live outside the width query.
+ * env() resolves to 0 where there is no inset — desktop is unaffected. */
+header {
+  padding-top: env(safe-area-inset-top);
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
+}
+#stage { min-height: 0; display: flex; align-items: center; justify-content: center;
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+@media (pointer: coarse) {
+  /* keycaps and keyboard hints mean nothing to a thumb */
+  .kbd { display: none }
+  footer { display: none }
+  /* iOS zooms the page when a focused field is under 16px — keep every
+     input at 16 so focusing never yanks the viewport. The classed list
+     repeats the rule for every selector that styles its own font-size at
+     higher specificity, which would otherwise win over the bare one. */
+  input, select, textarea { font-size: max(16px, 1rem) }
+  /* and tall enough for a thumb (the settings pages' list inputs were 27px) */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select { min-height: 40px }
+  .conninput, .tune-plain input, .tune-plain textarea, .ob-input, .invdraft { font-size: max(16px, 1rem) }
+  button { min-height: 40px }
+  button.small { min-height: 40px }
+  /* the × on a chip is a 15px glyph; give the thumb a 32px target around it
+     without growing the chip's text */
+  .chip-x { min-height: 32px; min-width: 32px; margin: -8px -6px -8px 0 }
+  /* fixed-size circle: min-height would stretch it into an egg */
+  .pm-avatar { min-height: 0; width: 38px; height: 38px }
+}
+
+@media (max-width: 700px) {
+
+  .desktop-only { display: none }
+
+  /* dvh: the URL-bar collapse on iOS changes the viewport; 100dvh tracks it */
+  body { height: 100dvh }
+  header {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .hbar { padding: 8px 0 }
+
+  #stage {
+    padding: 8px max(8px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+  }
+  /* On a phone the WHOLE card scrolls as one region. .chead and .cfoot are
+     both flex:none and take exactly their content's height, so if .pbody
+     were its own scroller, a long brief would squeeze it to its minimum
+     height, too small to read through. .bigcard does the scrolling instead,
+     and the action grid is pinned with position:sticky so it stays
+     reachable from the first scroll position. */
+  .bigcard {
+    width: 100%; flex: 1;
+    overflow-y: auto; overflow-x: hidden;
+    -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  }
+  .chead { padding: 14px 16px 0 }
+  .headline { margin-top: 10px }
+  /* no element carries .voicepane: the :not() is here only to raise this
+     rule's specificity above the plain .pbody rules */
+  .pbody:not(.voicepane) {
+    flex: none; overflow-y: visible; min-height: 0;
+    padding: 12px 16px 14px; font-size: 0.9688rem; line-height: 1.6;
+  }
+
+  /* the action bar: two rows of thumb-sized buttons, PINNED to the
+     bottom of the card's own scroll — always reachable, whatever the
+     brief/content length. Needs its own opaque-enough backdrop: a later
+     cascade layer sets .cfoot's background to transparent for the desktop
+     "clean card" look, which would let scrolled content show through a
+     sticky footer. */
+  .cfoot {
+    /* buttons flow by their own text: at normal size that is the decision
+       row (the primary, No, Later) over Open and Command; with bigger text
+       they take more rows instead of cutting a label. A label wraps inside
+       its button only when one button alone is wider than the row. */
+    display: flex; flex-wrap: wrap; gap: 6px;
+    position: sticky; bottom: 0; z-index: 3;
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+  }
+  .cfoot button { min-height: 46px; flex: 1 1 auto; white-space: normal }
+  /* the primary carries the plan: it takes the most room in its row */
+  .cfoot > button.primary { flex-grow: 2 }
+
+  /* swipe-left opens waitmenu (a snooze-time picker) as an ADDITIONAL bar
+     right after cfoot in the DOM — two sticky bottom:0 bars would overlap
+     exactly on top of each other, so cfoot steps aside whenever waitmenu
+     follows it and waitmenu takes the dock alone */
+  .cfoot:has(+ .waitmenu) { display: none }
+
+  .waitmenu {
+    flex-wrap: wrap; padding: 10px 12px;
+  }
+  .waitmenu button { flex: 1 1 40%; min-height: 44px }
+
+  /* compact list rows get a thumb-sized target */
+
+  .qrow { padding: 11px 10px }
+
+  /* toasts read from the top on a phone — the bottom belongs to the actions */
+  #toast { top: calc(64px + env(safe-area-inset-top)) }
+
+  /* suggestion chips and proposals stack instead of squeezing */
+  .routechip { flex-wrap: wrap }
+  .routechip-btn { width: 100%; min-height: 44px }
+
+  .invactions button { min-height: 44px }
+  .msgvid { width: 100% }
+  .cardimgs img, .msgmedia img { max-width: 44vw; max-height: 150px }
+
+
+  .pagewrap { padding: 14px 10px 40px }
+  .pagecard { padding: 18px 16px }
+
+}
+
+/* ================= "Steel" layer =================
+ * Square 1px-bordered surfaces and a single accent. It retires the glass
+ * layers above (blur off, pills off) without touching any structural rule. */
+
+/* ---------- atmosphere ---------- */
+
+/* ---------- panels: opaque, bordered, square ---------- */
+footer,
+.bigcard,
+#toast,
+.calmenu {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+footer {
+  letter-spacing: 0.02em;
+}
+html[data-theme="dark"] .bigcard {
+  background: var(--card);
+  border-color: color-mix(in srgb, var(--accent-border) 65%, var(--line));
+  box-shadow: var(--shadow);
+}
+.cfoot { justify-content: flex-start; padding: 14px 28px }
+
+.pagecard, .logincard, .ob-card { background: var(--card) }
+
+.ob-card { border-radius: 8px; border: 1px solid var(--line) }
+
+/* ---------- type ---------- */
+.hrow h1 { letter-spacing: 0 }
+.ob-title { font-size: 1.6875rem; letter-spacing: -0.01em }
+.ob-h2 { font-size: 1.25rem; letter-spacing: 0 }
+.pbody { font-size: 0.8438rem; line-height: 1.7 }
+.pbody .brief { font-size: 0.8438rem; line-height: 1.7 }
+
+.flowlabel { font-size: 0.625rem; letter-spacing: 0.16em }
+.who { font-size: 0.8438rem }
+.voicedraft { font: 0.875rem/1.65 var(--font-sans) }
+
+/* ---------- controls: flat squares, one accent ---------- */
+button {
+  letter-spacing: 0;
+  transition: border-color .12s, background .12s, color .12s, transform .12s;
+}
+html[data-theme="dark"] button.primary { background: var(--accent); border-color: var(--accent); color: #141B21 }
+html[data-theme="light"] button.primary { background: var(--accent); border-color: var(--accent); color: #F7F9FA }
+button:active { transform: translateY(1px) }
+
+/* tabs = bordered chips */
+.hbar .tab {
+  padding: 6px 14px;
+}
+.tab .n { border-radius: 3px; font-size: 0.6875rem }
+
+/* chips and pills go square */
+.syncchip,
+.calchip,
+.caljoin,
+.invslot,
+.chip {
+  letter-spacing: 0.02em;
+}
+.calchip,
+.caljoin,
+.invslot,
+.chip {
+  border-radius: 4px;
+  font-size: 0.7188rem;
+}
+.kbd {
+  border-width: 1px;
+  border-bottom-width: 1px;
+  box-shadow: none;
+}
+
+/* message bubbles: bordered boxes, not pills */
+.msg.me { border-color: var(--accent-border); background: var(--msgme) }
+.msg .h { font-size: 0.75rem; letter-spacing: 0; text-transform: none }
+.msg .b { font-size: 0.9062rem; line-height: 1.6 }
+.emailframe { border-radius: 4px }
+
+/* section boxes (rice DNA): proposals and panels get the bordered-box look */
+.routechip,
+.invite,
+.tune-note {
+  border-radius: 4px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+}
+.rawsec { border-top: 1px solid var(--line) }
+.rawsec > summary {
+  cursor: pointer; list-style: none;
+  user-select: none; font-size: 0.75rem; letter-spacing: 0.04em }
+.attachitem { border-radius: 4px; font-size: 0.7812rem }
+.qrow { border-radius: 4px; font-size: 0.7812rem }
+.qsec { letter-spacing: 0.14em }
+
+/* inputs */
+input, .conninput, .voicedraft, .invdraft {
+  border-radius: 4px;
+}
+
+.ob-input { border-radius: 4px }
+
+/* waitmenu keeps its signal color but squares off */
+.waitmenu { font-size: 0.7812rem }
+.waitmenu button { border-radius: 4px }
+
+/* selection and focus ring in the accent */
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 3px }
+
+/* the ambient wash behind P0/P1 headers stays off — flat panels */
+.bigcard.P0 .chead, .bigcard.P1 .chead, .bigcard.P2 .chead, .bigcard.AUTO .chead { background: transparent }
+
+/* mobile refinements on top of the steel look */
+@media (max-width: 700px) {
+
+  .cfoot {
+    border-radius: 0 0 6px 6px;
+  }
+  .waitmenu { border-radius: 0 0 6px 6px }
+
+}
+
+/* mono is wider than the old sans — mobile sizes tighten so labels fit */
+@media (max-width: 700px) {
+  .hbar .tab { padding: 5px 10px }
+  .hbar { gap: 6px }
+  .syncchip { padding: 4px 8px }
+  /* labels may wrap: with a bigger text size a long one ("Open in Linear")
+     takes two lines instead of being cut */
+  .cfoot button { min-width: 0; overflow-wrap: anywhere; line-height: 1.2; font-size: 0.75rem; padding: 10px 6px }
+}
+
+/* the button transition above must not re-enable motion for
+   reduced-motion users (the earlier suppression sits before it) */
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none }
+}
+/* the orb tracks the accent */
+.vorb-core {
+  background: radial-gradient(circle at 34% 30%,
+    color-mix(in srgb, var(--accent) 65%, white),
+    var(--accent) 52%,
+    color-mix(in srgb, var(--accent) 55%, black) 100%);
+  box-shadow: 0 0 22px 3px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+/* dark panels: no leftover glass top-highlight */
+html[data-theme="dark"] .pm-menu { box-shadow: var(--shadow) }
+/* square, like the surfaces above */
+.ob-step { border-radius: 3px }
+
+.calmenu { top: calc(100% + 8px); left: 0; max-width: 420px;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--accent-border) 55%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+.tune-plain input { border-radius: 4px }
+/* bare form controls: family only, the coarse-pointer 16px size rule must
+   keep winning on touch */
+input, select, textarea { font-family: var(--font-sans) }
+.conninput { font-family: var(--font-mono) }
+/* mobile snooze bar: opaque signal surface, no frosted glass */
+@media (max-width: 700px) {
+  .waitmenu {
+    position: sticky; bottom: 0; z-index: 3;
+    background: var(--p1-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ================= inbox auto-clear switches (tuning page) ================= */
+.acrows { display: flex; flex-direction: column; gap: 8px; margin-top: 12px }
+.acrow { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); cursor: pointer }
+.acrow.on { border-color: var(--accent-border); background: var(--accent-soft) }
+.acrow input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex: none }
+.acbody { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0 }
+.aclabel { font-weight: var(--fw-semibold); color: var(--ink) }
+.acnote { margin-left: 8px; font-size: 0.6875rem; font-weight: var(--fw-medium); color: var(--faint); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em }
+.achelp { font-size: 0.7812rem; line-height: 1.5; color: var(--muted) }
+.acstate { flex: none; font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding-top: 3px }
+.acrow.on .acstate { color: var(--accent-ink) }
+.acok { color: var(--ok) }
+.acerr { color: var(--p0) }
+.ob-autoclear-note { color: var(--ink) }
+
+/* ================= connections: degraded-lane warning ================= */
+.syncwarn { margin-top: 6px; padding: 10px 12px; border: 1px solid var(--p1); border-radius: 4px; background: var(--p1-bg); color: var(--p1); font-weight: var(--fw-semibold); line-height: 1.55 }
+.syncwarn code { font-family: var(--font-mono); font-weight: var(--fw-bold); background: transparent; padding: 0 }
+
+/* ============================================================
+ * The assistant inbox: list on the left, proposal + card on the right.
+ * ============================================================ */
+#stage.stage-inbox { justify-content: flex-start; align-items: stretch; overflow: hidden; padding-top: 12px }
+.ib-wrap { display: grid; grid-template-columns: minmax(300px, min(25rem, 42%)) minmax(0, 1fr); gap: 16px; width: 100%; max-width: 1480px; margin: 0 auto; flex: 1; min-height: 0 }
+.ib-list { border: 1px solid var(--line); border-radius: 12px; overflow-y: auto; min-height: 0; box-shadow: var(--shadow) }
+.ib-row { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; cursor: pointer; align-items: start }
+.ib-src { margin-top: 2px }
+.ib-chip { display: inline-block; background: var(--chip); color: var(--muted); white-space: nowrap }
+html[data-theme="dark"] .ib-chip.go { background: #1c3326; color: #8fd4a8 }
+html[data-theme="dark"] .ib-chip.me { background: #3a2c14; color: #f0c27a }
+.ib-pane { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px }
+.ib-pane .bigcard { max-width: none; width: 100%; margin: 0 }
+.ib-none { margin-top: 40px }
+
+.ib-reasons { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px }
+.ib-reason { font: inherit; padding: 5px 10px; cursor: pointer }
+/* one list: section heads instead of tabs */
+.ib-sec { display: block; width: 100%; font: inherit; border: 0 }
+.ib-sticky { position: sticky; top: 0; z-index: 1 }
+.ib-sechead { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+
+.ib-closed { cursor: pointer }
+.ib-rq { font-size: 0.8125rem; font-weight: var(--fw-semibold); color: var(--body); align-self: center; margin-right: 4px }
+/* every key */
+.ib-keysbg { position: fixed; inset: 0; background: rgba(10,12,16,.45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px }
+.ib-keys { border-radius: 12px; padding: 16px 20px; width: min(640px, 100%); max-height: 90vh; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px }
+.ib-keyshead { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; color: var(--ink) }
+
+.ib-keyrow { font-size: 0.8125rem; color: var(--body); padding: 2px 0 }
+.ib-keyrow .kbd { min-width: 22px; text-align: center; margin-right: 6px }
+footer button.k { font: inherit; font-size: inherit; color: inherit; padding: 0 4px }
+@media (max-width: 640px) { .ib-keys { grid-template-columns: 1fr } }
+
+/* the phone's back bar and list-top note exist only below 860px */
+.ib-back { display: none }
+
+/* Phone and narrow tablet: list OR card, never both squeezed into half a
+ * screen each. A row opens its card full screen (.ib-detail); the card is
+ * its own scroller with the action bar pinned under the thumb, and "← Inbox"
+ * (or the system Back) returns to the list where it was. */
+@media (max-width: 860px) {
+  .ib-wrap { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr); gap: 0 }
+  .ib-list { height: 100%; border-radius: 14px }
+  .ib-pane { display: none }
+
+  .ib-wrap.ib-detail .ib-list { display: none }
+  .ib-wrap.ib-detail .ib-pane { display: flex; height: 100%; overflow: hidden; gap: 8px; padding-bottom: 0 }
+  .ib-back { display: flex; align-items: center; justify-content: space-between; flex: none }
+  .ib-back button { padding: 6px 4px; font-size: 0.9375rem; font-weight: var(--fw-semibold); color: var(--accent-ink) }
+  .ib-pos { font-size: 0.7812rem; color: var(--muted); font-variant-numeric: tabular-nums }
+  /* the plan on a phone: one line in the sticky action bar */
+  .ib-prop { flex: 1 1 100% }
+
+  .ib-pane .bigcard { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; max-height: none }
+  .ib-pane .ib-handled { flex: none }
+  .ib-sechead .small { min-height: 40px; padding: 6px 14px }
+  .ib-closed { min-height: 48px }
+}
+/* the Assistant page */
+.as-week { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 8px 0 12px }
+.as-week div { background: var(--chip); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column }
+.as-week b { font-size: 1.5rem; color: var(--ink) }
+.as-week span { font-size: 0.8125rem; color: var(--muted) }
+.as-rules { width: 100%; border-collapse: collapse; font-size: 0.875rem }
+.as-rules th { text-align: left; font-size: 0.75rem; color: var(--muted); font-weight: var(--fw-semibold); padding: 6px 8px; border-bottom: 1px solid var(--line) }
+.as-rules td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top }
+.as-id { font-family: var(--font-mono); font-size: 0.6875rem }
+.as-rate { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.8125rem }
+.as-switch { padding: 0; border: 0; background: none }
+.as-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px }
+.as-links a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: var(--fw-semibold) }
+.as-links a:hover { background: var(--chip) }
+.as-links span { font-weight: 400; font-size: 0.8125rem; color: var(--muted) }
+
+/* the narrowest phones (360px Android): the decision row still reads in full */
+.lbl-short { display: none }
+@media (max-width: 380px) {
+  .cfoot button { font-size: 0.8438rem; padding: 8px 3px }
+  .cfoot .lbl-full { display: none }
+  .cfoot .lbl-short { display: inline }
+}
+
+/* Workspace members: name column fixed on desktop, shares the row on a phone
+   so the role picker keeps room for "member" */
+.ws-who { width: 260px }
+.ws-role { max-width: 140px; min-width: 110px }
+@media (max-width: 700px) { .ws-who { width: auto } }
+
+/* Text size in the account menu: A− 100% A+ */
+.pm-textsize { cursor: default }
+.pm-textsize:hover { background: transparent }
+.pm-steps { display: inline-flex; align-items: center; gap: 4px }
+.pm-step { min-width: 2.4em; padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; font-size: 0.8125rem; cursor: pointer }
+.pm-step:disabled { opacity: .4; cursor: default }
+.pm-steppct { border-color: transparent; background: transparent; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 3.6em }
+
+/* ================================================================
+ * Current-look layer.
+ * Last in the file on purpose: it settles the look over the earlier
+ * passes. Flat white work surface, the open card on a pale panel,
+ * hairlines instead of boxes, dense rows, one violet accent for the
+ * current row and the primary action, dark keycaps in the hint bar.
+ * Layout (grids, breakpoints, the phone's list -> card) is untouched;
+ * desktop-only spacing sits under min-width: 861px.
+ * ================================================================ */
+body {
+  font-size: 0.9062rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow: hidden; background: var(--card); letter-spacing: -0.003em;
+  font-feature-settings: "cv01", "ss03"; font-optical-sizing: auto }
+/* code and keycaps keep the plain glyphs (Linear does the same) */
+code, pre, kbd, .kbd { font-feature-settings: normal }
+b, strong { font-weight: var(--fw-semibold) }
+a[data-link] { word-break: break-all; border-bottom-style: solid; border-bottom-color: var(--accent-border) }
+
+/* ---- controls ---- */
+button { cursor: pointer;
+  border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font-size: 0.8125rem; font-weight: var(--fw-medium); padding: 7px 12px; box-shadow: none; transform: none;
+}
+button:hover { background: var(--chip); border-color: var(--line); filter: none; transform: none }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: var(--fw-semibold) }
+button.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); filter: none; transform: none }
+button.small { border-radius: 6px; padding: 4px 10px; font-size: 0.75rem }
+button.ghost { border-radius: 6px; border-color: transparent; background: transparent; color: var(--muted) }
+button.ghost:hover { background: var(--chip); color: var(--ink) }
+.kbd { vertical-align: 0;
+  border: 0; border-radius: 4px; background: var(--chip); color: var(--muted);
+  font-family: var(--font-mono); font-size: 0.6875rem; font-weight: var(--fw-medium); padding: 0 5px; min-width: 18px; line-height: 1.6;
+}
+button.primary .kbd { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; opacity: 1 }
+
+/* ---- header: quiet, white, no chips with borders ---- */
+header { background: var(--card); border-bottom: 1px solid var(--line); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none }
+.hbar .tab { font-size: 0.9375rem; font-weight: var(--fw-medium); color: var(--faint); background: transparent; border: 0; border-radius: 6px }
+.hbar .tab.on, html[data-theme="dark"] .hbar .tab.on { color: var(--ink); background: transparent; border: 0; font-weight: var(--fw-semibold) }
+.tab .n { background: transparent; color: var(--faint); font-family: var(--font-sans); font-weight: 400; padding: 0 0 0 2px }
+.syncchip { border: 0; background: transparent; color: var(--faint); font-size: 0.75rem; border-radius: 6px }
+.syncchip:hover { background: var(--chip); color: var(--ink) }
+.syncchip-ok { color: var(--faint) }
+.syncchip-broken { color: var(--p0); background: var(--p0-bg) }
+.syncchip-warn { text-decoration: none; color: var(--p1); background: var(--p1-bg) }
+.pm-avatar {
+  transition: transform .18s var(--spring), box-shadow .18s; border: 0; border-radius: 50%; background: var(--chip) }
+.pm-avatar img { border-radius: 50% }
+.pm-menu {
+  animation: pm-in .22s var(--spring); transform-origin: top right; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 6px; -webkit-backdrop-filter: none; backdrop-filter: none }
+.pm-item { border-radius: 6px; font-size: 0.8125rem; border: 0 }
+.pm-item:hover { background: var(--chip) }
+.pm-name { font-weight: var(--fw-semibold) }
+
+/* ---- the list: white, dense, hairline-free; sections as small grey labels ---- */
+.ib-list { background: var(--card) }
+.ib-sec { text-align: left; background: var(--card); border-bottom: 0; padding: 16px 20px 6px }
+.ib-sectitle { font-size: 0.8125rem; font-weight: var(--fw-semibold); color: var(--ink); letter-spacing: 0 }
+.ib-sectitle b { font-family: var(--font-sans); font-weight: 400; color: var(--faint); margin: 0 2px 0 4px }
+
+.ib-closed { border-top: 1px solid var(--line); margin-top: 8px }
+.ib-closed:hover { background: var(--msg) }
+.ib-row { border-bottom: 0; padding: 9px 20px; font-size: 0.875rem; line-height: 1.45; gap: 10px }
+.ib-row:hover { background: var(--msg) }
+.ib-row.cur { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent) }
+.ib-who { font-weight: var(--fw-semibold); color: var(--ink) }
+.ib-line { color: var(--body) }
+.ib-age { white-space: nowrap; font-family: var(--font-sans); font-size: 0.6875rem; letter-spacing: 0; text-transform: none; color: var(--faint) }
+.ib-chip { font-size: 0.6875rem; font-weight: var(--fw-semibold); padding: 1px 6px; border-radius: 4px; margin-left: 6px }
+.ib-chip.go { background: var(--ok-bg); color: var(--ok) }
+.ib-chip.me { background: var(--p1-bg); color: var(--p1) }
+/* the deadline in a row is words, not a badge: only its colour says how
+   close it is (a filled red box on every late task would outshout the row) */
+.ib-due {
+  display: inline; margin-right: 6px; white-space: nowrap;
+  font-size: 0.75rem; font-weight: var(--fw-semibold); color: var(--muted);
+}
+.ib-due.warn { color: var(--p1) }
+.ib-due.crit { color: var(--p0) }
+/* new since the last look: a dot by the age; a plan already seen steps back
+   to the one grey (it passes AA), so the new rows are the ones that stand out */
+.ib-new { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: 1px }
+.ib-row.recede .ib-who,
+.ib-row.recede .ib-line { color: var(--muted) }
+.ib-empty { color: var(--faint); font-size: 0.8125rem; padding: 14px 20px; text-align: left }
+
+/* ---- the open card: a message on the pale panel ---- */
+/* the plan: one line on top of the action row, over the buttons it explains */
+.ib-prop { flex-basis: 100%; background: transparent; border: 0; border-radius: 0; padding: 0 0 4px; box-shadow: none; font-size: 0.8125rem; line-height: 1.5 }
+
+.ib-pwhy { color: var(--body) }
+.ib-conf { color: var(--muted) }
+
+.ib-reason { border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--body); font-size: 0.8125rem }
+.ib-reason:hover { border-color: var(--accent-border); background: var(--accent-soft); color: var(--ink) }
+.bigcard { transition: width .34s var(--spring), background-color .2s ease, border-color .2s ease; background: var(--card); border: 0; border-radius: 10px; box-shadow: var(--shadow) }
+.chead, .cfoot { background: transparent }
+.headline { font-family: var(--font-sans); font-size: 1.375rem; font-weight: var(--fw-semibold); letter-spacing: -.015em; line-height: 1.3 }
+.meta { font-size: 0.8125rem; color: var(--muted) }
+.src {
+  border: 0; border-radius: 4px; background: var(--chip); color: var(--muted);
+  font-family: var(--font-sans); font-size: 0.6875rem; font-weight: var(--fw-semibold); letter-spacing: .04em; text-transform: uppercase;
+}
+.stchip { font-family: var(--font-sans); font-size: 0.6875rem; border-radius: 4px; padding: 2px 7px }
+.headbrief { font-size: 0.9375rem; line-height: 1.6 }
+.timeline { font-size: 0.75rem; color: var(--faint) }
+.msg, .msg.me { border: 0; border-radius: 8px }
+.msg { background: var(--msg) }
+.cfoot { border-top: 1px solid var(--line) }
+
+/* ---- hint bar: the main keys on one line ---- */
+footer { align-items: center;
+  background: var(--card); border-top: 1px solid var(--line); justify-content: center;
+  font-size: 0.75rem; color: var(--faint); gap: 18px;
+}
+footer .k { align-items: center; color: var(--faint) }
+footer .kbd { background: #3B3C42; color: #fff; border: 0 }
+html[data-theme="dark"] footer .kbd { background: #4A4B53 }
+
+/* ---- toast: bottom-left card with an accent edge and Undo ---- */
+#toast {
+  position: fixed; opacity: 0; pointer-events: none; z-index: 70; max-width: 80%;
+  left: 20px; bottom: 52px; transform: none; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow), inset 3px 0 0 var(--accent);
+  padding: 10px 16px; font-size: 0.8125rem;
+}
+#toast.show { opacity: .97; transform: none }
+/* a toast with a button (Open): it takes clicks while it shows */
+#toast.show.act { pointer-events: auto; display: flex; align-items: center; gap: 12px }
+html[data-theme="dark"] #toast { background: var(--card); color: var(--ink) }
+
+/* ---- settings pages and sheets ---- */
+.pagecard { border: 1px solid var(--line); border-radius: 12px; box-shadow: none }
+.logincard { border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow) }
+.ib-keys { overflow-y: auto; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow) }
+
+/* ---- desktop: list on white, the card on the pale panel, edge to edge ---- */
+@media (min-width: 861px) {
+  #stage.stage-inbox { padding: 0; background: var(--card) }
+  .ib-wrap { gap: 0; max-width: none; margin: 0 }
+  .ib-list { border: 0; border-right: 1px solid var(--line); border-radius: 0; box-shadow: none }
+  .ib-pane { background: var(--bg); padding: 20px 28px 20px; gap: 14px }
+}
+/* phone: the same palette; the list and card keep their own rounded frames */
+@media (max-width: 860px) {
+  #stage.stage-inbox { background: var(--bg) }
+  .ib-list { max-height: none; border: 1px solid var(--line); box-shadow: none }
+}
+/* fields: one hairline style everywhere, the accent ring on focus */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea {
+  border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink);
+}
+input:not([type=checkbox]):not([type=radio]):focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* What the assistant did by itself: one quiet line over the list, and the
+   fuller sentence on the All clear screen. */
+.ib-activity { display: block; padding: 10px 16px 2px; font-size: 0.8125rem; color: var(--accent); text-decoration: none }
+.ib-activity:hover { text-decoration: underline }
+.ib-didwhat { margin-top: 10px; max-width: 34em; color: var(--body); line-height: 1.5 }
+.ib-didwhat a { color: var(--accent) }
+
+/* What I did for you (Assistant page): one row per action, a note on demand */
+.did-row { border-top: 1px solid var(--line); padding: 8px 0 }
+.did-main { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 0.875rem }
+.did-kind { color: var(--muted); flex: none; display: inline-flex; align-items: center; gap: 6px; align-self: center }
+.did-title { flex: 1 1 14em; color: var(--ink) }
+.did-title a { color: inherit }
+.did-why, .did-time { color: var(--faint); font-size: 0.8125rem }
+.did-done { color: var(--ok); font-size: 0.8125rem }
+.did-note { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap }
+.did-input { flex: 1 1 16em; min-width: 0 }
+
+
+/* ================= a Linear task, the way Linear shows it (IssueBody) ================= */
+.issue { display: flex; flex-direction: column; gap: 18px; margin-top: 4px }
+.issue-props { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; font-size: 0.8125rem }
+.issue-props div { display: flex; gap: 6px }
+.issue-props dt { color: var(--muted) }
+.issue-props dd { margin: 0; color: var(--ink); font-weight: var(--fw-medium) }
+.issue-sec .flowlabel { margin-bottom: 6px }
+.issue-desc { font-size: 0.9062rem; line-height: 1.6; color: var(--body) }
+.issue-desc.folded { max-height: 320px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent) }
+.issue-children { list-style: none; margin: 0; padding: 0; font-size: 0.875rem }
+.issue-children li { padding: 4px 0 }
+.issue-children a { font-weight: var(--fw-semibold); cursor: pointer; color: var(--accent-ink) }
+.issue-state { color: var(--muted); font-size: 0.8125rem; margin-left: 4px }
+.issue-feed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px }
+.ic { background: var(--msg); border-radius: 8px; padding: 10px 14px }
+.ic.me { background: var(--msgme) }
+.ic-h { font-size: 0.75rem; color: var(--muted) }
+.ic-h b { color: var(--ink); font-weight: var(--fw-semibold) }
+.ic-abs { color: var(--faint) }
+.ic-b { font-size: 0.9062rem; line-height: 1.6; color: var(--body); margin-top: 4px; overflow-wrap: anywhere }
+.ic-bot summary { cursor: pointer }
+.ie { font-size: 0.75rem; color: var(--muted); padding: 0 14px }
+.ie b { color: var(--body); font-weight: var(--fw-semibold) }
+.mdimg { display: block; max-width: 100%; max-height: 320px; cursor: zoom-in; border-radius: 6px; margin: 8px 0; border: 1px solid var(--line) }
+.md .mention { color: var(--accent-ink); font-weight: var(--fw-semibold) }
+.mdquote { display: block; border-left: 3px solid var(--line); padding-left: 10px; color: var(--muted) }
+.md pre { background: var(--chip); border-radius: 6px; padding: 10px 12px; overflow-x: auto; font-size: 0.8125rem }
+.md pre code { background: transparent; padding: 0 }
+.mdtable { overflow-x: auto; margin: 8px 0 }
+.mdtable table { border-collapse: collapse; font-size: 0.8438rem }
+.mdtable th, .mdtable td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top }
+.mdtable th { background: var(--chip); color: var(--ink); font-weight: var(--fw-semibold) }

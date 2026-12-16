@@ -1,0 +1,20 @@
+{
+  "id": "msg_EXAMPLE_fenced",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-haiku-4-5",
+  "content": [
+    {
+      "type": "text",
+      "text": "```json\n[\n {\"id\":\"slack:C0EXAMPLE01:1752761000.123400\",\"gist\":\"Dane asks whether to hire a technical writer for the help center and wants a decision before Thursday.\",\"ask\":\"Decide on hiring the technical writer before Thursday\",\"action\":\"decide\",\"u\":2},\n {\"id\":\"gmail:thread-example-0001\",\"gist\":12345,\"ask\":null,\"action\":\"review\",\"u\":1},\n {\"id\":\"linear:GRO-148\",\"gist\":\"Jordan flagged that the columns in the CSV export were renamed in the latest release and the weekly customer report has dropped 40 rows since then in silence, so the new column names need a review before the numbers go out.\",\"ask\":\"Confirm the plan/seats column names in the CSV export today so Felix can rerun the customer review numbers without any gaps\",\"action\":\"escalate\",\"u\":7},\n {\"id\":\"slack:UNKNOWN-CHANNEL:999\",\"gist\":\"Someone asked about the team lunch order.\",\"ask\":null,\"action\":\"read\",\"u\":0}\n]\n```"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 2095,
+    "output_tokens": 503,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "nodes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000430",
+      "identifier": "GRO-430",
+      "number": 430,
+      "title": "Customer asks for the API rate limit guide (Novella)",
+      "description": "Novella needs our API rate limit guide before Thursday.\n\nDraft lives here: [Guide draft](https://docs.google.com/document/d/example-doc)",
+      "url": "https://linear.app/acme/issue/GRO-430/customer-asks-for-the-api-rate-limit-guide-novella",
+      "createdAt": "2026-07-17T14:22:10.000Z",
+      "updatedAt": "2026-07-17T14:22:10.000Z",
+      "dueDate": null,
+      "priority": 0,
+      "priorityLabel": "No priority",
+      "branchName": "gro-430-customer-asks-for-the-api-rate-limit-guide",
+      "state": {
+        "id": "00000000-0000-4000-8000-000000008005",
+        "name": "Triage",
+        "type": "triage",
+        "color": "#fc7840"
+      },
+      "assignee": null,
+      "creator": {
+        "id": "00000000-0000-4000-8000-000000009005",
+        "name": "Rory Lane",
+        "displayName": "rory",
+        "email": "rory@acme.example"
+      },
+      "project": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000431",
+      "identifier": "GRO-431",
+      "number": 431,
+      "title": "Route: design studio invoice mismatch",
+      "description": "PixelHub invoiced $2,750 for the icon set; the signed quote says $2,400. Needs routing and a decision on who asks for the credit.",
+      "url": "https://linear.app/acme/issue/GRO-431/route-design-studio-invoice-mismatch",
+      "createdAt": "2026-07-17T18:40:00.000Z",
+      "updatedAt": "2026-07-17T18:40:00.000Z",
+      "dueDate": "2026-07-20",
+      "priority": 2,
+      "priorityLabel": "High",
+      "branchName": "gro-431-route-design-studio-invoice-mismatch",
+      "state": {
+        "id": "00000000-0000-4000-8000-000000008005",
+        "name": "Triage",
+        "type": "triage",
+        "color": "#fc7840"
+      },
+      "assignee": {
+        "id": "00000000-0000-4000-8000-000000009001",
+        "name": "Alex Montgomery",
+        "displayName": "alex",
+        "email": "alex@acme.example"
+      },
+      "creator": {
+        "id": "00000000-0000-4000-8000-000000009006",
+        "name": "Dana Ortiz",
+        "displayName": "dana",
+        "email": "dana@acme.example"
+      },
+      "project": {
+        "id": "00000000-0000-4000-8000-000000007001",
+        "name": "Project Northstar"
+      }
+    }
+  ],
+  "pageInfo": {
+    "hasNextPage": false,
+    "hasPreviousPage": false,
+    "startCursor": "cursor-start",
+    "endCursor": "cursor-end"
+  }
+}

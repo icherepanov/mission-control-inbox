@@ -1,0 +1,151 @@
+{
+  "nodes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000412",
+      "identifier": "GRO-412",
+      "number": 412,
+      "title": "Fix duplicate welcome emails for new trials",
+      "description": "Duplicate welcome emails are being sent to some new trials.\n\n## Problem\nThe email job starts on **both** the signup form and the billing webhook, so about one trial in seven gets two copies and replies to support.\n\n## Desired outcome\nOne welcome email per trial, verified against the 2026-07-15 send log.",
+      "url": "https://linear.app/acme/issue/GRO-412/fix-duplicate-welcome-emails-for-new-trials",
+      "createdAt": "2026-07-14T10:02:11.000Z",
+      "updatedAt": "2026-07-17T16:45:09.000Z",
+      "dueDate": "2026-07-21",
+      "priority": 2,
+      "priorityLabel": "High",
+      "branchName": "gro-412-fix-duplicate-welcome-emails",
+      "state": {
+        "id": "00000000-0000-4000-8000-000000008001",
+        "name": "In Progress",
+        "type": "started",
+        "color": "#f2c94c"
+      },
+      "assignee": {
+        "id": "00000000-0000-4000-8000-000000009001",
+        "name": "Alex Montgomery",
+        "displayName": "alex",
+        "email": "alex@acme.example"
+      },
+      "creator": {
+        "id": "00000000-0000-4000-8000-000000009002",
+        "name": "Dane Foley",
+        "displayName": "dane",
+        "email": "dane@acme.example"
+      },
+      "project": {
+        "id": "00000000-0000-4000-8000-000000007001",
+        "name": "Project Northstar"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000401",
+      "identifier": "GRO-401",
+      "number": 401,
+      "title": "Restore signup events in the onboarding report",
+      "description": "Signup events stopped arriving after the 2026-07-16 release.\n\n## Goal\nRestore `signup_completed` events in the onboarding report before the weekly review.",
+      "url": "https://linear.app/acme/issue/GRO-401/restore-signup-events-in-the-onboarding-report",
+      "createdAt": "2026-07-16T18:30:00.000Z",
+      "updatedAt": "2026-07-17T20:15:42.000Z",
+      "dueDate": "2026-07-18",
+      "priority": 1,
+      "priorityLabel": "Urgent",
+      "branchName": "gro-401-restore-signup-events",
+      "state": {
+        "id": "00000000-0000-4000-8000-000000008002",
+        "name": "Todo",
+        "type": "unstarted",
+        "color": "#e2e2e2"
+      },
+      "assignee": {
+        "id": "00000000-0000-4000-8000-000000009001",
+        "name": "Alex Montgomery",
+        "displayName": "alex",
+        "email": "alex@acme.example"
+      },
+      "creator": {
+        "id": "00000000-0000-4000-8000-000000009003",
+        "name": "Jordan Keller",
+        "displayName": "jordan",
+        "email": "jordan@acme.example"
+      },
+      "project": {
+        "id": "00000000-0000-4000-8000-000000007001",
+        "name": "Project Northstar"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000395",
+      "identifier": "GRO-395",
+      "number": 395,
+      "title": "Help center: publish the July articles",
+      "description": "Publish the 8 approved articles and submit the sitemap.",
+      "url": "https://linear.app/acme/issue/GRO-395/help-center-publish-the-july-articles",
+      "createdAt": "2026-07-10T09:00:00.000Z",
+      "updatedAt": "2026-07-17T07:45:00.000Z",
+      "dueDate": null,
+      "priority": 3,
+      "priorityLabel": "Medium",
+      "branchName": "gro-395-help-center-publish-the-july-articles",
+      "state": {
+        "id": "00000000-0000-4000-8000-000000008003",
+        "name": "Done",
+        "type": "completed",
+        "color": "#5e6ad2"
+      },
+      "assignee": {
+        "id": "00000000-0000-4000-8000-000000009001",
+        "name": "Alex Montgomery",
+        "displayName": "alex",
+        "email": "alex@acme.example"
+      },
+      "creator": {
+        "id": "00000000-0000-4000-8000-000000009001",
+        "name": "Alex Montgomery",
+        "displayName": "alex",
+        "email": "alex@acme.example"
+      },
+      "project": {
+        "id": "00000000-0000-4000-8000-000000007002",
+        "name": "Help Center Refresh"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000389",
+      "identifier": "GRO-389",
+      "number": 389,
+      "title": "Evaluate a chatbot for the pricing page",
+      "description": "Superseded by the live chat pilot; closing without a test.",
+      "url": "https://linear.app/acme/issue/GRO-389/evaluate-a-chatbot-for-the-pricing-page",
+      "createdAt": "2026-07-08T15:12:00.000Z",
+      "updatedAt": "2026-07-16T13:05:27.000Z",
+      "dueDate": null,
+      "priority": 4,
+      "priorityLabel": "Low",
+      "branchName": "gro-389-evaluate-a-chatbot-for-the-pricing-page",
+      "state": {
+        "id": "00000000-0000-4000-8000-000000008004",
+        "name": "Canceled",
+        "type": "canceled",
+        "color": "#95a2b3"
+      },
+      "assignee": {
+        "id": "00000000-0000-4000-8000-000000009001",
+        "name": "Alex Montgomery",
+        "displayName": "alex",
+        "email": "alex@acme.example"
+      },
+      "creator": {
+        "id": "00000000-0000-4000-8000-000000009002",
+        "name": "Dane Foley",
+        "displayName": "dane",
+        "email": "dane@acme.example"
+      },
+      "project": null
+    }
+  ],
+  "pageInfo": {
+    "hasNextPage": false,
+    "hasPreviousPage": false,
+    "startCursor": "cursor-start",
+    "endCursor": "cursor-end"
+  }
+}

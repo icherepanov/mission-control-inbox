@@ -1,0 +1,104 @@
+{
+  "ok": true,
+  "query": "<@U02OWNER> after:2026-07-14",
+  "messages": {
+    "total": 3,
+    "pagination": {
+      "total_count": 3,
+      "page": 1,
+      "per_page": 100,
+      "page_count": 1,
+      "first": 1,
+      "last": 3
+    },
+    "paging": {
+      "count": 100,
+      "total": 3,
+      "page": 1,
+      "pages": 1
+    },
+    "matches": [
+      {
+        "iid": "00000000-0000-4000-8000-000000000001",
+        "team": "T02ACME",
+        "score": 0,
+        "channel": {
+          "id": "D03RORY",
+          "is_channel": false,
+          "is_group": false,
+          "is_im": true,
+          "is_mpim": false,
+          "is_shared": false,
+          "is_org_shared": false,
+          "is_ext_shared": false,
+          "is_private": true,
+          "is_pending_ext_shared": false,
+          "user": "U05RORY",
+          "name": "",
+          "pending_shared": []
+        },
+        "type": "message",
+        "user": "U05RORY",
+        "username": "rory",
+        "ts": "1784304300.000400",
+        "text": "did you see the survey answers? <@U02OWNER>",
+        "permalink": "https://acme.slack.com/archives/D03RORY/p1784304300000400",
+        "no_reactions": true
+      },
+      {
+        "iid": "00000000-0000-4000-8000-000000000002",
+        "team": "T02ACME",
+        "score": 0,
+        "channel": {
+          "id": "C0GRO",
+          "is_channel": true,
+          "is_group": false,
+          "is_im": false,
+          "is_mpim": false,
+          "is_shared": false,
+          "is_org_shared": false,
+          "is_ext_shared": false,
+          "is_private": false,
+          "is_pending_ext_shared": false,
+          "name": "growth-standup",
+          "name_normalized": "growth-standup",
+          "pending_shared": []
+        },
+        "type": "message",
+        "user": "U04DANE",
+        "username": "dane",
+        "ts": "1784282400.000203",
+        "text": "<@U02OWNER> should we hire the help center writer or keep it in-house? Need your call by Monday.",
+        "permalink": "https://acme.slack.com/archives/C0GRO/p1784282400000203?thread_ts=1784278800.000102&cid=C0GRO",
+        "no_reactions": false
+      },
+      {
+        "iid": "00000000-0000-4000-8000-000000000003",
+        "team": "T02ACME",
+        "score": 0,
+        "channel": {
+          "id": "C0GROWTH",
+          "is_channel": true,
+          "is_group": false,
+          "is_im": false,
+          "is_mpim": false,
+          "is_shared": false,
+          "is_org_shared": false,
+          "is_ext_shared": false,
+          "is_private": false,
+          "is_pending_ext_shared": false,
+          "name": "growth",
+          "name_normalized": "growth",
+          "pending_shared": []
+        },
+        "type": "message",
+        "user": "U03HELEN",
+        "username": "helen",
+        "ts": "1784278800.000123",
+        "text": "Hey <@U02OWNER> can you review the webinar recap before EOD? Doc: <https://docs.google.com/d/abc|recap doc>",
+        "permalink": "https://acme.slack.com/archives/C0GROWTH/p1784278800000123",
+        "no_reactions": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "nodes": [
+    {
+      "id": "00000000-0000-4000-8000-000000006001",
+      "type": "issueNewComment",
+      "createdAt": "2026-07-17T16:45:09.000Z",
+      "readAt": null,
+      "snoozedUntilAt": null,
+      "issueId": "00000000-0000-4000-8000-000000000412",
+      "actor": {
+        "id": "00000000-0000-4000-8000-000000009004",
+        "name": "Felix Rossi",
+        "displayName": "felix",
+        "email": "felix@acme.example"
+      },
+      "issue": {
+        "id": "00000000-0000-4000-8000-000000000412",
+        "identifier": "GRO-412",
+        "number": 412,
+        "title": "Fix duplicate welcome emails for new trials",
+        "description": "Duplicate welcome emails are being sent to some new trials.\n\n## Problem\nThe email job starts on **both** the signup form and the billing webhook, so about one trial in seven gets two copies and replies to support.\n\n## Desired outcome\nOne welcome email per trial, verified against the 2026-07-15 send log.",
+        "url": "https://linear.app/acme/issue/GRO-412/fix-duplicate-welcome-emails-for-new-trials",
+        "createdAt": "2026-07-14T10:02:11.000Z",
+        "updatedAt": "2026-07-17T16:45:09.000Z",
+        "dueDate": "2026-07-21",
+        "priority": 2,
+        "priorityLabel": "High",
+        "branchName": "gro-412-fix-duplicate-welcome-emails",
+        "state": {
+          "id": "00000000-0000-4000-8000-000000008001",
+          "name": "In Progress",
+          "type": "started",
+          "color": "#f2c94c"
+        },
+        "assignee": {
+          "id": "00000000-0000-4000-8000-000000009001",
+          "name": "Alex Montgomery",
+          "displayName": "alex",
+          "email": "alex@acme.example"
+        },
+        "creator": {
+          "id": "00000000-0000-4000-8000-000000009002",
+          "name": "Dane Foley",
+          "displayName": "dane",
+          "email": "dane@acme.example"
+        },
+        "project": {
+          "id": "00000000-0000-4000-8000-000000007001",
+          "name": "Project Northstar"
+        }
+      },
+      "isLinearActor": false
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000006002",
+      "type": "issueAssignedToYou",
+      "createdAt": "2026-07-16T09:12:00.000Z",
+      "readAt": null,
+      "snoozedUntilAt": null,
+      "issueId": "00000000-0000-4000-8000-000000000412",
+      "actor": {
+        "id": "00000000-0000-4000-8000-000000009002",
+        "name": "Dane Foley",
+        "displayName": "dane",
+        "email": "dane@acme.example"
+      },
+      "issue": {
+        "id": "00000000-0000-4000-8000-000000000412",
+        "identifier": "GRO-412",
+        "number": 412,
+        "title": "Fix duplicate welcome emails for new trials",
+        "description": "Duplicate welcome emails are being sent to some new trials.\n\n## Problem\nThe email job starts on **both** the signup form and the billing webhook, so about one trial in seven gets two copies and replies to support.\n\n## Desired outcome\nOne welcome email per trial, verified against the 2026-07-15 send log.",
+        "url": "https://linear.app/acme/issue/GRO-412/fix-duplicate-welcome-emails-for-new-trials",
+        "createdAt": "2026-07-14T10:02:11.000Z",
+        "updatedAt": "2026-07-17T16:45:09.000Z",
+        "dueDate": "2026-07-21",
+        "priority": 2,
+        "priorityLabel": "High",
+        "branchName": "gro-412-fix-duplicate-welcome-emails",
+        "state": {
+          "id": "00000000-0000-4000-8000-000000008001",
+          "name": "In Progress",
+          "type": "started",
+          "color": "#f2c94c"
+        },
+        "assignee": {
+          "id": "00000000-0000-4000-8000-000000009001",
+          "name": "Alex Montgomery",
+          "displayName": "alex",
+          "email": "alex@acme.example"
+        },
+        "creator": {
+          "id": "00000000-0000-4000-8000-000000009002",
+          "name": "Dane Foley",
+          "displayName": "dane",
+          "email": "dane@acme.example"
+        },
+        "project": {
+          "id": "00000000-0000-4000-8000-000000007001",
+          "name": "Project Northstar"
+        }
+      },
+      "isLinearActor": false
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000006003",
+      "type": "projectUpdateCreated",
+      "createdAt": "2026-07-17T08:00:00.000Z",
+      "readAt": null,
+      "snoozedUntilAt": null,
+      "actor": {
+        "id": "00000000-0000-4000-8000-000000009006",
+        "name": "Dana Ortiz",
+        "displayName": "dana",
+        "email": "dana@acme.example"
+      },
+      "project": {
+        "id": "00000000-0000-4000-8000-000000007001",
+        "name": "Project Northstar"
+      },
+      "title": "Project Northstar \u2014 weekly update",
+      "subtitle": "Dana Ortiz posted a project update",
+      "url": "https://linear.app/acme/project/project-northstar",
+      "isLinearActor": false
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000006004",
+      "type": "issueStatusChanged",
+      "createdAt": "2026-07-15T11:20:33.000Z",
+      "readAt": "2026-07-15T14:02:10.000Z",
+      "snoozedUntilAt": null,
+      "issueId": "00000000-0000-4000-8000-000000000360",
+      "actor": {
+        "id": "00000000-0000-4000-8000-000000009003",
+        "name": "Jordan Keller",
+        "displayName": "jordan",
+        "email": "jordan@acme.example"
+      },
+      "issue": {
+        "id": "00000000-0000-4000-8000-000000000360",
+        "identifier": "GRO-360",
+        "number": 360,
+        "title": "Uptime alerts for the signup page",
+        "description": "Wire the uptime monitor into #web-alerts.",
+        "url": "https://linear.app/acme/issue/GRO-360/uptime-alerts-for-the-signup-page",
+        "createdAt": "2026-07-01T09:00:00.000Z",
+        "updatedAt": "2026-07-15T11:20:33.000Z",
+        "dueDate": null,
+        "priority": 3,
+        "priorityLabel": "Medium",
+        "branchName": "gro-360-uptime-alerts-for-the-signup-page",
+        "state": {
+          "id": "00000000-0000-4000-8000-000000008003",
+          "name": "Done",
+          "type": "completed",
+          "color": "#5e6ad2"
+        },
+        "assignee": {
+          "id": "00000000-0000-4000-8000-000000009003",
+          "name": "Jordan Keller",
+          "displayName": "jordan",
+          "email": "jordan@acme.example"
+        },
+        "creator": {
+          "id": "00000000-0000-4000-8000-000000009001",
+          "name": "Alex Montgomery",
+          "displayName": "alex",
+          "email": "alex@acme.example"
+        },
+        "project": null
+      },
+      "isLinearActor": false
+    }
+  ],
+  "pageInfo": {
+    "hasNextPage": false,
+    "hasPreviousPage": false,
+    "startCursor": "cursor-start",
+    "endCursor": "cursor-end"
+  }
+}

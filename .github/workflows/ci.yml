@@ -1,0 +1,105 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    # the database tests skip themselves when there is no Postgres
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mc
+          POSTGRES_PASSWORD: mc
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Tests
+        run: pnpm test
+        env:
+          TEST_DATABASE_URL: postgres://mc:mc@localhost:5432/mission_control_test
+      # A production build catches what tsc cannot: a server-only module pulled
+      # into a client component, a bad route export, a config that only breaks
+      # when Next compiles it.
+      - name: Production build
+        run: pnpm build
+        env:
+          # placeholders: the build must not need real credentials
+          DATABASE_URL: postgres://ci:ci@localhost:5432/ci
+          AUTH_SECRET: ci-build-only-secret
+          TOKEN_ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
+      - name: Drizzle migration check (schema and migrations in sync)
+        run: |
+          pnpm db:generate
+          if [ -n "$(git status --porcelain packages/db/migrations)" ]; then
+            echo "::error::drizzle schema changed without a generated migration"
+            git status --porcelain packages/db/migrations
+            exit 1
+          fi
+
+  # The browser walk. Needs a migrated + seeded database and the dev login —
+  # the same setup a person uses locally, so a break here is a real break.
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mc
+          POSTGRES_PASSWORD: mc
+          POSTGRES_DB: mission_control
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://mc:mc@localhost:5432/mission_control
+      AUTH_SECRET: ci-e2e-secret
+      AUTH_URL: http://localhost:3000
+      NEXTAUTH_URL: http://localhost:3000
+      TOKEN_ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
+      ALLOW_DEV_LOGIN: "true"
+      OWNER_EMAIL: alex@acme.example
+      INSTANCE_CONFIG: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Migrate + seed
+        run: pnpm db:migrate && pnpm db:seed
+      - name: Install Chromium
+        run: pnpm --filter @mission-control/web exec playwright install --with-deps chromium
+      - name: E2E
+        run: pnpm e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+          retention-days: 7
